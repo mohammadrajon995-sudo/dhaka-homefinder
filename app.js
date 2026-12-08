@@ -136,9 +136,12 @@
     $("registerInterest")?.addEventListener("click",()=>openRegistration());
     document.addEventListener("click",e=>{const b=e.target.closest("[data-suggest]");if(b&&!$("searchSuggestions")?.contains(b)){$("serviceSearch").value=b.dataset.suggest;filterProviders();$("directory")?.scrollIntoView({behavior:"smooth"});}});
     const languageToggle=$("languageToggle");languageToggle?.addEventListener("click",()=>{activeLanguage=activeLanguage==="en"?"bn":"en";document.documentElement.lang=activeLanguage;languageToggle.textContent=activeLanguage==="bn"?"English":"বাংলা";document.querySelectorAll("[data-en][data-bn]").forEach(el=>{el.innerHTML=el.dataset[activeLanguage];});$("serviceSearch").placeholder=activeLanguage==="bn"?"এসি মেরামত, ইলেকট্রিশিয়ান, প্লাম্বার...":"AC repair, electrician, plumber...";});
-    $("mobileMenu")?.addEventListener("click",()=>document.querySelector(".desktop-nav")?.classList.toggle("open"));
-    document.querySelectorAll(".desktop-nav a").forEach(a=>a.addEventListener("click",()=>document.querySelector(".desktop-nav")?.classList.remove("open")));
-    document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+    const mobileMenu=$("mobileMenu"),primaryNavigation=$("primaryNavigation");
+    const setMobileMenuOpen=(open)=>{primaryNavigation?.classList.toggle("open",open);mobileMenu?.setAttribute("aria-expanded",String(open));mobileMenu?.setAttribute("aria-label",open?"Close menu":"Open menu");};
+    mobileMenu?.addEventListener("click",()=>setMobileMenuOpen(mobileMenu.getAttribute("aria-expanded")!=="true"));
+    document.querySelectorAll(".desktop-nav a").forEach(a=>a.addEventListener("click",()=>setMobileMenuOpen(false)));
+    window.addEventListener("resize",()=>{if(window.innerWidth>760)setMobileMenuOpen(false);});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();setMobileMenuOpen(false);}});
   }
 
   function buildAppWorkspace(){
