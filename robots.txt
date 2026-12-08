@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mohammadrajon995-sudo.github.io/dhaka-homefinder/sitemap.xml
