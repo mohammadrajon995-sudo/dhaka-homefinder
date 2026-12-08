@@ -2,44 +2,48 @@
 
 **Every Home Service. Right Around You.**
 
-A mobile-first, bilingual (English/Bangla) home-services discovery directory concept for Dhaka, Bangladesh. Built as a zero-cost static MVP for GitHub Pages.
+A bilingual, mobile-first home-services discovery directory for Dhaka, Bangladesh. Built as a zero-cost static MVP for GitHub Pages.
 
 ## Current MVP
 
-- Responsive landing page and nine home-service categories
-- Search input and Dhaka area selector
-- Interactive Dhaka map using Leaflet + OpenStreetMap
-- Map focus for selected areas
+- Responsive homepage and nine service categories
+- Functional service keyword search (English, Bangla and common Banglish aliases)
+- Area and category filters
+- 13 public business listing leads across AC/appliance repair, electrical, plumbing, cleaning/pest control, furniture repair and security technology
+- Provider cards with published phone, address, business website and source links where available
+- Leaflet + OpenStreetMap map focused on Dhaka and supported neighbourhoods
+- Map clusters grouped by approximate neighbourhood, synchronized with current search filters
+- Search-this-area action and map/list navigation
 - English/Bangla interface toggle
-- Provider registration interest via email link
 - GitHub Pages deployment workflow
 
-## Important data policy
+## Provider data and trust policy
 
-This first release intentionally contains **no provider listings, phone numbers, ratings, reviews, or verification claims**. The map is an area-exploration map, not a map of available providers. Real provider records should only be added after the source, public contact details, service coverage, and verification status have been reviewed.
+Provider details are transcribed from public business websites, public directory entries, and public map listings. They are leads for discovery, **not independently verified recommendations**. Every provider is displayed as **Not Verified**. The site does not publish ratings or reviews as its own claims.
 
-A listing must never be described as verified merely because it appears in the directory. Suggested statuses for a future provider database:
+Map markers represent approximate neighbourhood centres, not exact business coordinates or a technician's live location. Where a public listing provides only an area rather than a complete street address, that limitation is shown in the card.
 
-- Not Verified
-- Pending Review
-- Contact Confirmed
-- Business Verified
-- Rejected
+Before upgrading any listing to Contact Confirmed or Business Verified, an administrator must independently contact the business and review the relevant evidence. Re-check phone numbers, addresses, active status, service coverage and consent before relying on them. Remove or correct inaccurate listings promptly.
 
-Do not publish private residential addresses. Use public business locations or clearly described service coverage areas.
+## Important limitations
+
+- This is still a static frontend. Search filters the bundled public listing data in the browser; it does not query a live database.
+- Provider registration and customer service-request submission are not connected to a backend yet.
+- No customer personal data is collected or transmitted by the current forms.
+- No real-time availability, service prices, appointment slots, warranties or service-quality guarantees are claimed.
+- The map uses OpenStreetMap tiles and requires an internet connection. Follow the [OpenStreetMap tile usage policy](https://operations.osmfoundation.org/policies/tiles/).
 
 ## Technology
 
 - HTML, CSS and vanilla JavaScript
-- [Leaflet](https://leafletjs.com/) map library
-- [OpenStreetMap](https://www.openstreetmap.org/) map tiles
-- GitHub Pages hosting
-
-External assets are loaded from public CDNs. OpenStreetMap tile usage must follow the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/).
+- Leaflet 1.9.4
+- OpenStreetMap
+- Static provider dataset in `providers.js`
+- GitHub Pages
 
 ## Local preview
 
-Open `index.html` in a browser, or run a simple local server:
+Open `index.html` in a browser, or run:
 
 ```bash
 python -m http.server 8000
@@ -49,21 +53,17 @@ Then visit http://localhost:8000.
 
 ## Deployment
 
-The workflow at `.github/workflows/deploy.yml` builds and publishes the static site to GitHub Pages whenever changes are pushed to `main`.
+The workflow at `.github/workflows/deploy.yml` deploys the static site to GitHub Pages when changes are pushed to `main`.
 
-If Pages has not been enabled for GitHub Actions in the repository, open **Settings → Pages** and choose **GitHub Actions** as the build and deployment source.
+Live site: https://mohammadrajon995-sudo.github.io/dhaka-homefinder/
 
-Expected site URL:
+## Next development steps
 
-https://mohammadrajon995-sudo.github.io/dhaka-homefinder/
-
-## Roadmap
-
-1. Validate the MVP with Dhaka residents and local providers.
-2. Build a reviewed provider dataset with source links and last-reviewed dates.
-3. Add directory pages, provider profiles, real map pins, and area/category filters.
-4. Add a secure backend for provider submissions, customer requests, moderation, and consent.
-5. Add admin tools, analytics, SEO improvements, and service-area coverage management.
+1. Manually call and validate each public provider lead.
+2. Obtain provider permission before publishing additional business contact details or logos where required.
+3. Build a secure backend and admin review workflow (Supabase or another suitable service).
+4. Connect provider registration, service requests, duplicate prevention and moderation.
+5. Add full provider profiles, SEO pages, analytics and automated data refresh.
 
 ## Project
 
