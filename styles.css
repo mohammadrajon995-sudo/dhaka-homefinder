@@ -35,3 +35,5 @@
 .map-popup-copy{font:10px/1.6 'DM Sans',sans-serif;color:#65756b}
 @media(max-width:900px){.provider-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.directory-section{padding:68px 6%}.directory-toolbar{align-items:flex-start}.result-count{width:100%;margin:0}.filter-label{flex:1;justify-content:space-between}.filter-label select{max-width:65%}.provider-grid{grid-template-columns:1fr}.provider-card{min-height:0}.view-switch{width:100%}.view-button{flex:1}}
+
+.map-search-button{border:0;background:transparent;font:inherit;cursor:pointer;padding:8px 0}.map-search-button:hover{color:#4f8b3f}
