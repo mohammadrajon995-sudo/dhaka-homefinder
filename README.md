@@ -72,3 +72,8 @@ Live site: https://mohammadrajon995-sudo.github.io/dhaka-homefinder/
 ## Project
 
 A RAJON NEURAL initiative.
+
+
+## Directory expansion — 8 December 2026
+
+The directory has been expanded to 52 public listing leads across appliance repair, electrical, plumbing, cleaning, pest control, moving, interior design, renovation, water purifier and tank services. Ratings and review counts are public listing snapshots where available; unrated providers remain unrated. Business information is not verified by Dhaka HomeFinder. Map markers currently indicate approximate neighbourhood clusters, not exact business coordinates. Confirm provider details directly before hiring.
