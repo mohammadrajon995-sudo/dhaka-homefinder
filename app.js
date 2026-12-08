@@ -1,326 +1,79 @@
 (() => {
   "use strict";
-
-  const providers = Array.isArray(window.DHAKA_HOMEFINDER_PROVIDERS)
-    ? window.DHAKA_HOMEFINDER_PROVIDERS : [];
-
-  const areaCenters = {
-    "": { center: [23.7808, 90.4074], zoom: 11 },
-    "Mirpur": { center: [23.8067, 90.3687], zoom: 13 },
-    "Shewrapara": { center: [23.7938, 90.3656], zoom: 14 },
-    "Uttara": { center: [23.8759, 90.3795], zoom: 13 },
-    "Mohammadpur": { center: [23.7662, 90.3586], zoom: 13 },
-    "Dhanmondi": { center: [23.7465, 90.3760], zoom: 14 },
-    "Bashundhara": { center: [23.8151, 90.4255], zoom: 14 },
-    "Gulshan": { center: [23.7925, 90.4078], zoom: 14 },
-    "Banani": { center: [23.7937, 90.4066], zoom: 14 },
-    "Badda": { center: [23.7806, 90.4267], zoom: 14 },
-    "Rampura": { center: [23.7622, 90.4204], zoom: 14 },
-    "Motijheel": { center: [23.7330, 90.4172], zoom: 14 },
-    "Jatrabari": { center: [23.7104, 90.4350], zoom: 14 },
-    "Old Dhaka": { center: [23.7104, 90.4025], zoom: 14 },
-    "Tejgaon": { center: [23.7575, 90.3990], zoom: 14 },
-    "Agargaon": { center: [23.7770, 90.3790], zoom: 14 },
-    "New Elephant Road": { center: [23.7395, 90.3840], zoom: 15 },
-    "Railway Market": { center: [23.7600, 90.3900], zoom: 14 }
-  };
-
-  const mapAliases = {
-    "Shewrapara": "Mirpur",
-    "Agargaon": "Agargaon",
-    "New Elephant Road": "Dhanmondi",
-    "Railway Market": "Tejgaon"
-  };
-
+  const providers = Array.isArray(window.DHAKA_HOMEFINDER_PROVIDERS) ? window.DHAKA_HOMEFINDER_PROVIDERS : [];
   const $ = (id) => document.getElementById(id);
-  const toast = $("toast");
-  let toastTimer;
-  let map = null;
-  let markerLayer = null;
-  let mapBoundsMode = false;
-  let currentResults = providers.slice();
-
-  function escapeHtml(value) {
-    return String(value ?? "").replace(/[&<>"']/g, (char) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    })[char]);
-  }
-
-  function showToast(message) {
-    if (!toast) return;
-    toast.textContent = message;
-    toast.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("show"), 3000);
-  }
-
-  function getAreaCenter(area) {
-    const direct = areaCenters[area];
-    if (direct) return direct;
-    const alias = mapAliases[area];
-    return areaCenters[alias] || areaCenters[""];
-  }
-
-  function initMap() {
-    const mapElement = $("map");
-    if (!mapElement) return;
-    if (!window.L) {
-      mapElement.innerHTML = '<div class="empty-results"><strong>Map library could not load</strong>Please check your internet connection and reload this page.</div>';
-      return;
-    }
-    try {
-      map = L.map("map", { scrollWheelZoom: false, zoomControl: true })
-        .setView(areaCenters[""].center, areaCenters[""].zoom);
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
-      }).addTo(map);
-      markerLayer = L.layerGroup().addTo(map);
-      map.on("moveend", () => {
-        if (mapBoundsMode) filterProviders();
-      });
-      window.addEventListener("load", () => setTimeout(() => map.invalidateSize(), 250));
-    } catch (error) {
-      console.error("Map initialization failed:", error);
-      mapElement.innerHTML = '<div class="empty-results"><strong>Map could not be initialized</strong>Please reload the page. If the problem continues, report it to Dhaka HomeFinder.</div>';
-    }
-  }
-
-  function focusArea(area) {
-    const target = getAreaCenter(area);
-    if (map) map.flyTo(target.center, target.zoom, { duration: 0.8 });
-    const select = $("areaSelect");
-    if (select) select.value = area;
-    const title = $("mapAreaTitle");
-    const detail = $("mapAreaText");
-    if (title) title.textContent = area ? area + ", Dhaka" : "Explore Dhaka";
-    if (detail) detail.textContent = area ? "Map focused on " + area : "Explore service leads across Dhaka";
-    document.querySelectorAll(".area-chip").forEach((button) => {
-      button.classList.toggle("active", button.dataset.area === area);
-    });
-  }
-
-  function providerMatchesArea(provider, selectedArea) {
-    if (!selectedArea) return true;
-    const target = selectedArea.toLowerCase();
-    return String(provider.area || "").toLowerCase().includes(target)
-      || String(provider.mapArea || "").toLowerCase() === target
-      || (mapAliases[selectedArea] && String(provider.mapArea || "").toLowerCase() === mapAliases[selectedArea].toLowerCase());
-  }
-
-  function filterProviders() {
-    const query = ($("serviceSearch")?.value || "").trim().toLowerCase();
-    const area = $("areaSelect")?.value || "";
-    const category = $("categoryFilter")?.value || "";
-
-    let list = providers.filter((provider) => {
-      const searchable = [
-        provider.name, provider.category, provider.area, provider.address,
-        ...(provider.services || []), ...(provider.aliases || [])
-      ].join(" ").toLowerCase();
-      const queryTokens = query.split(/\s+/).filter((token) => token && !["near", "nearby", "in", "at", "around", "service", "services"].includes(token));
-      const queryMatch = !queryTokens.length || queryTokens.every((token) => searchable.includes(token));
-      const areaMatch = providerMatchesArea(provider, area);
-      const categoryMatch = !category || provider.category === category;
-      return queryMatch && areaMatch && categoryMatch;
-    });
-
-    if (mapBoundsMode && map) {
-      const bounds = map.getBounds();
-      list = list.filter((provider) => {
-        const center = areaCenters[provider.mapArea] || areaCenters[""];
-        return bounds.contains(center.center);
-      });
-    }
-    currentResults = list;
-    renderProviderCards(list);
-    renderMapMarkers(list);
-    return list;
-  }
-
-  function createProviderCard(provider) {
-    const phone = String(provider.phone || "").replace(/[^+\d]/g, "");
-    const mapUrl = "https://www.google.com/maps/search/?api=1&query="
-      + encodeURIComponent((provider.name || "") + " " + (provider.address || ""));
-    const website = provider.website
-      ? '<a class="provider-action" href="' + escapeHtml(provider.website) + '" target="_blank" rel="noopener noreferrer">Website ↗</a>'
-      : "";
-    const source = provider.sourceUrl
-      ? '<a class="provider-action" href="' + escapeHtml(provider.sourceUrl) + '" target="_blank" rel="noopener noreferrer">Source ↗</a>'
-      : "";
-    return '<article class="provider-card">'
-      + '<div class="provider-card-top"><span class="provider-category">' + escapeHtml(provider.category) + '</span>'
-      + '<span class="provider-status">Not Verified</span></div>'
-      + '<h3>' + escapeHtml(provider.name) + '</h3>'
-      + '<p class="provider-services">' + escapeHtml((provider.services || []).join(" · ")) + '</p>'
-      + '<div class="provider-detail"><span class="detail-icon">⌖</span><span>' + escapeHtml(provider.address) + '</span></div>'
-      + '<div class="provider-detail"><span class="detail-icon">☎</span><span>' + escapeHtml(provider.phone || "Phone not published") + '</span></div>'
-      + '<p class="provider-note">' + escapeHtml(provider.note || "Public listing; not independently verified.") + '</p>'
-      + '<div class="provider-actions">'
-      + (phone ? '<a class="provider-action primary" href="tel:' + escapeHtml(phone) + '">Call business</a>' : '<span class="provider-action disabled">No phone</span>')
-      + '<a class="provider-action" href="' + mapUrl + '" target="_blank" rel="noopener noreferrer">Find on map ↗</a>'
-      + website + source
-      + '</div></article>';
-  }
-
-  function renderProviderCards(list) {
-    const container = $("providerResults");
-    const count = $("resultCount");
-    if (!container || !count) return;
-    count.textContent = list.length + " public listing" + (list.length === 1 ? "" : "s") + " found";
-    if (!list.length) {
-      container.innerHTML = '<div class="empty-results"><strong>No matching public listing found</strong>Try another service name, remove one filter, or choose a different Dhaka area. A missing result does not mean the service is unavailable.</div>';
-      return;
-    }
-    container.innerHTML = list.map(createProviderCard).join("");
-  }
-
-  function renderMapMarkers(list) {
-    if (!map || !markerLayer) return;
-    markerLayer.clearLayers();
-    const groups = new Map();
-    list.forEach((provider) => {
-      const area = provider.mapArea || "";
-      if (!areaCenters[area]) return;
-      if (!groups.has(area)) groups.set(area, []);
-      groups.get(area).push(provider);
-    });
-    groups.forEach((items, area) => {
-      const center = areaCenters[area].center;
-      const icon = L.divIcon({
-        className: "",
-        html: '<div class="lead-cluster">' + items.length + '</div>',
-        iconSize: [34, 34],
-        iconAnchor: [17, 17]
-      });
-      const names = items.map((item) => escapeHtml(item.name)).join("<br>");
-      const popup = '<div class="map-popup-title">' + escapeHtml(area) + ' · ' + items.length + ' listing(s)</div>'
-        + '<div class="map-popup-copy">' + names
-        + '<br><br>Approximate neighbourhood area only. This is not an exact business pin.</div>';
-      L.marker(center, { icon }).bindPopup(popup).addTo(markerLayer);
-    });
-  }
-
-  function runSearch(options = {}) {
-    mapBoundsMode = false;
-    const list = filterProviders();
-    if (options.focusMap && $("explore")) $("explore").scrollIntoView({ behavior: "smooth" });
-    if (options.focusResults && $("directory")) $("directory").scrollIntoView({ behavior: "smooth" });
-    if (!list.length) showToast("No public listing matches those filters yet. Try another service or area.");
-  }
-
-  if (window.L) initMap();
-  else {
-    const leafletScript = document.querySelector('script[src*="leaflet.js"]');
-    if (leafletScript) leafletScript.addEventListener("load", initMap, { once: true });
-    else initMap();
-  }
-
-  const areaSelect = $("areaSelect");
-  if (areaSelect) areaSelect.addEventListener("change", () => {
-    mapBoundsMode = false;
-    focusArea(areaSelect.value);
-    filterProviders();
-  });
-
-  const areaChips = $("areaChips");
-  if (areaChips) areaChips.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-area]");
-    if (!button) return;
-    mapBoundsMode = false;
-    focusArea(button.dataset.area);
-    filterProviders();
-  });
-
-  const searchForm = $("searchForm");
-  if (searchForm) searchForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    runSearch({ focusResults: true });
-  });
-
-  const categoryFilter = $("categoryFilter");
-  if (categoryFilter) categoryFilter.addEventListener("change", () => runSearch());
-
-  document.querySelectorAll(".category-card").forEach((card) => {
-    card.addEventListener("click", () => {
-      const input = $("serviceSearch");
-      if (input) input.value = card.dataset.category || "";
-      runSearch({ focusResults: true });
-    });
-  });
-
-  document.querySelectorAll(".view-button").forEach((button) => {
-    button.addEventListener("click", () => {
-      document.querySelectorAll(".view-button").forEach((item) => item.classList.toggle("active", item === button));
-      if (button.dataset.view === "map") {
-        if ($("explore")) $("explore").scrollIntoView({ behavior: "smooth" });
-        if (map) setTimeout(() => map.invalidateSize(), 350);
-      } else if ($("directory")) {
-        $("directory").scrollIntoView({ behavior: "smooth" });
-      }
-    });
-  });
-
-  const searchMapArea = $("searchMapArea");
-  if (searchMapArea) searchMapArea.addEventListener("click", () => {
-    if (!map) {
-      showToast("Map is not available. Please reload the page.");
-      return;
-    }
-    mapBoundsMode = true;
-    const list = filterProviders();
-    if ($("directory")) $("directory").scrollIntoView({ behavior: "smooth" });
-    showToast(list.length + " listing(s) in the visible map area.");
-  });
-
-  const translations = {
-    en: {
-      title: "বাংলা", htmlLang: "en",
-      placeholder: "AC repair, electrician, plumber...",
-      nav: ["Explore", "Categories", "How it works", "About"],
-      cta: "List your business"
-    },
-    bn: {
-      title: "English", htmlLang: "bn",
-      placeholder: "এসি মেরামত, ইলেকট্রিশিয়ান, প্লাম্বার...",
-      nav: ["এক্সপ্লোর", "ক্যাটাগরি", "যেভাবে কাজ করে", "আমাদের সম্পর্কে"],
-      cta: "ব্যবসা যুক্ত করুন"
-    }
+  const areaCenters = {
+    "":{center:[23.7808,90.4074],zoom:11},"Mirpur":{center:[23.8067,90.3687],zoom:13},"Shewrapara":{center:[23.7938,90.3656],zoom:14},
+    "Uttara":{center:[23.8759,90.3795],zoom:13},"Mohammadpur":{center:[23.7662,90.3586],zoom:13},"Dhanmondi":{center:[23.7465,90.376],zoom:14},
+    "Bashundhara":{center:[23.8151,90.4255],zoom:14},"Gulshan":{center:[23.7925,90.4078],zoom:14},"Banani":{center:[23.7937,90.4066],zoom:14},
+    "Badda":{center:[23.7806,90.4267],zoom:14},"Rampura":{center:[23.7622,90.4204],zoom:14},"Motijheel":{center:[23.733,90.4172],zoom:14},
+    "Jatrabari":{center:[23.7104,90.435],zoom:14},"Old Dhaka":{center:[23.7104,90.4025],zoom:14},"Tejgaon":{center:[23.7575,90.399],zoom:14},
+    "Agargaon":{center:[23.777,90.379],zoom:14},"New Elephant Road":{center:[23.7395,90.384],zoom:15},"Railway Market":{center:[23.76,90.39],zoom:14}
   };
-  let language = "en";
-  const languageToggle = $("languageToggle");
-  if (languageToggle) languageToggle.addEventListener("click", () => {
-    language = language === "en" ? "bn" : "en";
-    document.documentElement.lang = translations[language].htmlLang;
-    languageToggle.textContent = translations[language].title;
-    document.querySelectorAll("[data-en][data-bn]").forEach((element) => {
-      element.innerHTML = element.dataset[language];
-    });
-    const input = $("serviceSearch");
-    if (input) input.placeholder = translations[language].placeholder;
-    document.querySelectorAll(".desktop-nav a").forEach((link, index) => {
-      link.textContent = translations[language].nav[index] || link.textContent;
-    });
-    const cta = document.querySelector(".header-cta");
-    if (cta) cta.innerHTML = translations[language].cta + " <span>↗</span>";
-    const searchLabel = document.querySelector(".search-button span:first-child");
-    if (searchLabel) searchLabel.textContent = language === "bn" ? "সার্ভিস খুঁজুন" : "Explore services";
-  });
-
-  const registerInterest = $("registerInterest");
-  if (registerInterest) registerInterest.addEventListener("click", () => {
-    showToast("Provider registration form is being prepared. No information has been submitted.");
-  });
-
-  const mobileMenu = $("mobileMenu");
-  if (mobileMenu) mobileMenu.addEventListener("click", () => {
-    const nav = document.querySelector(".desktop-nav");
-    if (nav) nav.classList.toggle("open");
-  });
-  document.querySelectorAll(".desktop-nav a").forEach((link) => {
-    link.addEventListener("click", () => document.querySelector(".desktop-nav")?.classList.remove("open"));
-  });
-
-  renderProviderCards(providers);
-  renderMapMarkers(providers);
+  const mapAliases = {"Shewrapara":"Mirpur","New Elephant Road":"Dhanmondi","Railway Market":"Tejgaon"};
+  const categories = [
+    {name:"AC & Home Appliance Repair",bn:"এসি ও হোম অ্যাপ্লায়েন্স",icon:"❄",description:"AC servicing, cooling problems, refrigerator, washing machine, oven and other household appliance repairs.",services:["AC repair","AC servicing","AC installation","Refrigerator repair","Washing machine repair","Microwave / oven repair","Geyser repair","Water purifier repair"],terms:["ac","air conditioner","fridge","refrigerator","washing machine","oven","geyser","এসি","ফ্রিজ","ওয়াশিং মেশিন","ওভেন","গিজার"]},
+    {name:"Electrical Services",bn:"ইলেকট্রিক্যাল সার্ভিস",icon:"ϟ",description:"Electrical troubleshooting, wiring, switches, sockets, lights, fans and safe installations.",services:["Electrician","Electrical wiring","Switch / socket repair","Fan installation","Light installation","Circuit breaker repair","IPS / generator service"],terms:["electrician","electrical","wiring","switch","socket","fan","light","বিদ্যুৎ","ইলেকট্রিশিয়ান","ইলেকট্রিক","ওয়্যারিং","সুইচ","ফ্যান"]},
+    {name:"Plumbing & Water Services",bn:"প্লাম্বিং ও পানির কাজ",icon:"◉",description:"Leakage, blocked drains, water lines, taps, bathroom fittings, pumps and sanitary work.",services:["Plumber","Water leakage repair","Pipe fitting","Tap / shower repair","Drain blockage","Water pump service","Sanitary installation"],terms:["plumber","plumbing","water","pipe","leak","tap","drain","pump","প্লাম্বার","পানির লাইন","লিক","ট্যাপ","ড্রেন","স্যানিটারি"]},
+    {name:"Cleaning & Pest Control",bn:"ক্লিনিং ও পেস্ট কন্ট্রোল",icon:"✳",description:"Home and office cleaning, deep cleaning, sofa/carpet care, tank cleaning and pest management.",services:["Home deep cleaning","Regular house cleaning","Sofa cleaning","Carpet cleaning","Bathroom cleaning","Water tank cleaning","Pest control"],terms:["cleaning","deep clean","sofa","carpet","pest","tank","পরিষ্কার","ক্লিনিং","সোফা","কার্পেট","পেস্ট কন্ট্রোল","উইপোকা","তেলাপোকা"]},
+    {name:"Carpentry & Furniture",bn:"কাঠমিস্ত্রি ও ফার্নিচার",icon:"⌁",description:"Furniture repair, assembly, doors, cabinets, hinges, sofa and upholstery work.",services:["Carpenter","Furniture repair","Sofa / chair repair","Furniture assembly","Door / cabinet repair","Custom furniture"],terms:["carpenter","furniture","sofa","chair","cabinet","door","কাঠমিস্ত্রি","ফার্নিচার","সোফা","চেয়ার","দরজা"]},
+    {name:"Moving & Installation",bn:"বাসা বদল ও ইনস্টলেশন",icon:"⇢",description:"Home or office shifting, packing, transport, furniture moving and appliance installation.",services:["Home shifting","Office relocation","Packing service","Furniture moving","Truck / covered van","AC shifting / installation"],terms:["shifting","moving","movers","packing","relocation","truck","বাসা বদল","অফিস বদল","শিফটিং","প্যাকিং","ট্রাক"]},
+    {name:"Painting & Renovation",bn:"পেইন্টিং ও সংস্কার",icon:"▧",description:"Interior and exterior painting, wall repair, renovation and small construction work.",services:["House painting","Interior painting","Wall repair","Waterproofing","Home renovation","Tile / construction repair"],terms:["painter","painting","renovation","construction","wall","রং মিস্ত্রি","পেইন্টার","রং","রেনোভেশন","মেরামত"]},
+    {name:"Security & Technology",bn:"সিকিউরিটি ও টেকনোলজি",icon:"⌑",description:"CCTV, security camera, networking, Wi-Fi and selected smart-home installations.",services:["CCTV installation","Security camera setup","Wi-Fi / networking","Access control","Smart home setup"],terms:["cctv","camera","security","wifi","network","সিসিটিভি","ক্যামেরা","ওয়াইফাই","নেটওয়ার্ক"]},
+    {name:"General Home Services",bn:"অন্যান্য হোম সার্ভিস",icon:"✣",description:"Handyman tasks and general home maintenance that do not fit one specialist category.",services:["Handyman","General home repair","Furniture installation","Minor maintenance","Home inspection"],terms:["handyman","home service","home repair","maintenance","হ্যান্ডিম্যান","হোম সার্ভিস","বাসার কাজ"]}
+  ];
+  const popularSearches=["AC repair","Electrician","Plumber","Home cleaning","Pest control","বাসা বদল","ফ্রিজ মেরামত","কাঠমিস্ত্রি"];
+  const stopWords=["near","nearby","in","at","around","the","service","services","for","my","to","and","dhaka","এর","কাছে","এলাকায়","সার্ভিস"];
+  let map=null, markerLayer=null, mapBoundsMode=false, currentResults=providers.slice(), toastTimer=null, activeLanguage="en";
+  const favorites=new Set(readFavorites());
+  function readFavorites(){try{return JSON.parse(localStorage.getItem("dhf-favorites")||"[]");}catch(e){return [];}}
+  function saveFavorites(){try{localStorage.setItem("dhf-favorites",JSON.stringify(Array.from(favorites)));}catch(e){}}
+  function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function toast(msg){const el=$("toast");if(!el)return;el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),3200);}
+  function centerFor(area){return areaCenters[area]||areaCenters[mapAliases[area]]||areaCenters[""];}
+  function focusArea(area){const t=centerFor(area);if(map)map.flyTo(t.center,t.zoom,{duration:.7});if($("areaSelect"))$("areaSelect").value=area;const title=$("mapAreaTitle"),detail=$("mapAreaText");if(title)title.textContent=area?area+", Dhaka":"Explore Dhaka";if(detail)detail.textContent=area?"Showing listings around "+area:"Explore public listings across Dhaka";document.querySelectorAll(".area-chip").forEach(b=>b.classList.toggle("active",b.dataset.area===area));}
+  function initMap(){const el=$("map");if(!el)return;if(!window.L){el.innerHTML='<div class="empty-results"><strong>Map unavailable</strong>Check your internet connection and reload.</div>';return;}try{map=L.map("map",{scrollWheelZoom:false}).setView(areaCenters[""].center,areaCenters[""].zoom);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);markerLayer=L.layerGroup().addTo(map);map.on("moveend",()=>{if(mapBoundsMode)filterProviders();});window.addEventListener("load",()=>setTimeout(()=>map.invalidateSize(),300));}catch(e){console.error(e);el.innerHTML='<div class="empty-results">Map could not be loaded. Please reload the page.</div>';}}
+  function providerSearchText(p){return [p.name,p.category,p.area,p.mapArea,p.address,...(p.services||[]),...(p.aliases||[])].join(" ").toLowerCase();}
+  function matchesQuery(p,q){const tokens=q.toLowerCase().split(/\s+/).filter(t=>t&&!stopWords.includes(t));if(!tokens.length)return true;const text=providerSearchText(p);return tokens.every(t=>text.includes(t));}
+  function matchesArea(p,area){if(!area)return true;const a=area.toLowerCase();return String(p.area||"").toLowerCase().includes(a)||String(p.mapArea||"").toLowerCase()===a||(mapAliases[area]&&String(p.mapArea||"").toLowerCase()===mapAliases[area].toLowerCase());}
+  function filterProviders(){const q=($("serviceSearch")?.value||"").trim(),area=$("areaSelect")?.value||"",category=$("categoryFilter")?.value||"",savedOnly=$("savedOnly")?.checked||false;let list=providers.filter(p=>matchesQuery(p,q)&&matchesArea(p,area)&&(!category||p.category===category)&&(!savedOnly||favorites.has(p.id)));if(mapBoundsMode&&map){const bounds=map.getBounds();list=list.filter(p=>{const c=centerFor(p.mapArea).center;return bounds.contains(c);});}const sort=$("sortSelect")?.value||"relevance";if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));if(sort==="area")list.sort((a,b)=>(a.area||"").localeCompare(b.area||""));currentResults=list;renderCards(list);renderMarkers(list);return list;}
+  function mapLink(p){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((p.name||"")+" "+(p.address||"Dhaka"));}
+  function card(p){const phone=String(p.phone||"").replace(/[^+\d]/g,"");return '<article class="provider-card"><div class="provider-card-top"><span class="provider-category">'+esc(p.category)+'</span><span class="provider-status">Not Verified</span></div><h3>'+esc(p.name)+'</h3><p class="provider-services">'+esc((p.services||[]).slice(0,4).join(" · "))+(p.services?.length>4?" · + more":"")+'</p><div class="provider-detail"><span class="detail-icon">⌖</span><span>'+esc(p.address||p.area||"Dhaka")+'</span></div><div class="provider-detail"><span class="detail-icon">☎</span><span>'+esc(p.phone||"Phone not published")+'</span></div><div class="provider-actions"><button class="provider-action" data-profile="'+esc(p.id)+'" type="button">View details</button><button class="provider-action favorite-action '+(favorites.has(p.id)?"is-saved":"")+'" data-favorite="'+esc(p.id)+'" type="button" aria-label="Save provider">'+(favorites.has(p.id)?"♥ Saved":"♡ Save")+'</button>'+(phone?'<a class="provider-action primary" href="tel:'+esc(phone)+'">Call</a>':'')+'<a class="provider-action" href="'+esc(mapLink(p))+'" target="_blank" rel="noopener noreferrer">Map ↗</a>'+(p.website?'<a class="provider-action" href="'+esc(p.website)+'" target="_blank" rel="noopener noreferrer">Website ↗</a>':"")+'</div></article>';}
+  function renderCards(list){const box=$("providerResults"),count=$("resultCount");if(!box||!count)return;count.textContent=list.length+" public listing"+(list.length===1?"":"s")+" found";if(!list.length){const q=($("serviceSearch")?.value||"").trim();box.innerHTML='<div class="empty-results"><strong>No matching listing found yet</strong><p>Try another keyword, remove a filter, or select a nearby area. The service may still be available even if it is not listed here.</p><div class="empty-suggestions">'+popularSearches.map(s=>'<button type="button" data-suggest="'+esc(s)+'">'+esc(s)+'</button>').join("")+'</div><button class="provider-action primary" type="button" id="openRequestFromEmpty">Describe the service you need</button></div>';const btn=$("openRequestFromEmpty");if(btn)btn.addEventListener("click",()=>openRequest(q));return;}box.innerHTML=list.map(card).join("");}
+  function renderMarkers(list){if(!map||!markerLayer)return;markerLayer.clearLayers();const groups={};list.forEach(p=>{const a=p.mapArea||"";if(!areaCenters[a])return;(groups[a]||(groups[a]=[])).push(p);});Object.keys(groups).forEach(area=>{const items=groups[area],icon=L.divIcon({className:"",html:'<div class="lead-cluster">'+items.length+'</div>',iconSize:[34,34],iconAnchor:[17,17]});const names=items.map(p=>'<button type="button" class="map-provider-link" data-profile="'+esc(p.id)+'">'+esc(p.name)+'</button>').join("");L.marker(areaCenters[area].center,{icon}).bindPopup('<div class="map-popup-title">'+esc(area)+' · '+items.length+' listing(s)</div><div class="map-popup-copy">'+names+'<p>Approximate neighbourhood cluster, not exact business coordinates.</p></div>').addTo(markerLayer);});}
+  function categoryForProvider(p){return categories.find(c=>c.name===p.category)||categories.find(c=>(p.services||[]).some(s=>c.services.includes(s)))||categories[8];}
+  function openProfile(id){const p=providers.find(x=>x.id===id);if(!p)return;const c=categoryForProvider(p),phone=String(p.phone||"").replace(/[^+\d]/g,"");const modal=$("detailModal");modal.innerHTML='<div class="modal-backdrop" data-close-modal></div><section class="modal-panel profile-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><div class="modal-eyebrow">'+esc(p.category)+'</div><h2 id="modalTitle">'+esc(p.name)+'</h2><div class="profile-status">⚠ Not Verified — public listing, not an endorsement</div><p class="profile-intro">'+esc(p.note||"Public listing details. Please confirm before hiring.")+'</p><div class="profile-facts"><div><small>AREA</small><b>'+esc(p.area||"Dhaka")+'</b></div><div><small>PHONE</small><b>'+esc(p.phone||"Not published")+'</b></div><div><small>LISTING TYPE</small><b>'+esc(p.sourceLabel||"Public listing")+'</b></div></div><h3>Services listed</h3><div class="profile-tags">'+(p.services||[]).map(s=>'<span>'+esc(s)+'</span>').join("")+'</div><h3>Address / service area</h3><p>'+esc(p.address||p.area||"Dhaka")+'</p><h3>Before you hire</h3><ul class="check-list"><li>Call first and confirm the number is active.</li><li>Ask whether they serve your exact location.</li><li>Request the inspection fee, labour charge and parts cost before work begins.</li><li>Agree on the work scope, timing and any warranty in writing.</li><li>Do not pay the full amount in advance unless you understand the terms.</li></ul><div class="profile-actions">'+(phone?'<a class="provider-action primary" href="tel:'+esc(phone)+'">Call this listing</a>':'')+'<a class="provider-action" target="_blank" rel="noopener" href="'+esc(mapLink(p))+'">Find on Google Maps ↗</a>'+(p.website?'<a class="provider-action" target="_blank" rel="noopener" href="'+esc(p.website)+'">Official / listed website ↗</a>':"")+(p.sourceUrl?'<a class="provider-action" target="_blank" rel="noopener" href="'+esc(p.sourceUrl)+'">View source ↗</a>':"")+'<button class="provider-action" type="button" data-request-provider="'+esc(p.id)+'">Prepare service message</button></div><p class="profile-disclaimer">Dhaka HomeFinder has not independently verified this provider, its phone number, address, prices, quality, operating status or availability. Source links are provided so you can check the original listing.</p></section>';modal.classList.add("open");document.body.classList.add("modal-open");}
+  function closeModal(){const m=$("detailModal");if(m){m.classList.remove("open");m.innerHTML="";}document.body.classList.remove("modal-open");}
+  function openRequest(query,providerId){const p=providers.find(x=>x.id===providerId);const modal=$("detailModal");const initial=query||"";modal.innerHTML='<div class="modal-backdrop" data-close-modal></div><section class="modal-panel request-panel" role="dialog" aria-modal="true" aria-labelledby="requestTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><div class="modal-eyebrow">SERVICE REQUEST BUILDER</div><h2 id="requestTitle">Tell the provider what you need.</h2><p class="request-explain">Fill in the details to prepare a message. Nothing is submitted or stored by Dhaka HomeFinder. You choose whether to copy or open WhatsApp.</p><form id="requestForm"><label>Service needed<input name="service" required value="'+esc(p?p.services?.[0]||p.category:initial)+'" placeholder="e.g. AC servicing"></label><label>Your area in Dhaka<select name="area" required><option value="">Select your area</option>'+Object.keys(areaCenters).filter(Boolean).map(a=>'<option '+((p&&matchesArea(p,a))?"selected":"")+'>'+esc(a)+'</option>').join("")+'</select></label><label>Describe the problem<textarea name="details" rows="3" placeholder="What happened? Any model, size or special details?"></textarea></label><label>Your name (optional)<input name="customer" placeholder="Your name"></label><label>Preferred visit time (optional)<input name="time" placeholder="e.g. Tomorrow after 4 PM"></label><div class="request-actions"><button class="provider-action primary" type="submit">Prepare message</button><button class="provider-action" type="button" data-close-modal>Cancel</button></div></form><div id="preparedMessage" class="prepared-message" hidden></div></section>';modal.classList.add("open");document.body.classList.add("modal-open");const form=$("requestForm");form.addEventListener("submit",e=>{e.preventDefault();const d=new FormData(form);const lines=["Hello, I found your listing on Dhaka HomeFinder.", "Service: "+d.get("service"),"Area: "+d.get("area"),"Problem/details: "+(d.get("details")||"Not specified"),"Name: "+(d.get("customer")||"Not specified"),"Preferred time: "+(d.get("time")||"Flexible"),"Please confirm your availability, inspection fee and estimated cost."];const message=lines.join("\n");const target=$("preparedMessage");target.hidden=false;target.innerHTML='<p>Message ready. Review it before sending:</p><pre>'+esc(message)+'</pre><button type="button" class="provider-action primary" id="copyRequest">Copy message</button>'+(p&&p.phone?'<a class="provider-action" target="_blank" rel="noopener" href="https://wa.me/'+String(p.phone).replace(/\D/g,"")+'?text='+encodeURIComponent(message)+'">Open WhatsApp ↗</a>':"");$("copyRequest").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(message);toast("Message copied. You can paste it into your preferred chat.");}catch(err){toast("Copy is blocked by this browser. Select the message and copy it.");}});});}
+  function showSuggestions(){const input=$("serviceSearch"),panel=$("searchSuggestions");if(!input||!panel)return;const q=input.value.trim().toLowerCase();if(!q){panel.innerHTML='<div class="suggestion-heading">POPULAR SEARCHES</div><div class="suggestion-chips">'+popularSearches.map(s=>'<button type="button" data-suggest="'+esc(s)+'">'+esc(s)+'</button>').join("")+'</div>';panel.classList.add("visible");return;}const matches=categories.filter(c=>(c.name+" "+c.bn+" "+c.terms.join(" ")+" "+c.services.join(" ")).toLowerCase().includes(q)||q.split(/\s+/).some(t=>(c.name+" "+c.bn+" "+c.terms.join(" ")+" "+c.services.join(" ")).toLowerCase().includes(t))).slice(0,5);const direct=providers.filter(p=>matchesQuery(p,q)).slice(0,3);panel.innerHTML=(matches.length?'<div class="suggestion-heading">SERVICE SUGGESTIONS</div>'+matches.map(c=>'<button type="button" class="suggestion-row" data-category-suggest="'+esc(c.name)+'"><span>'+c.icon+'</span><span><b>'+esc(activeLanguage==="bn"?c.bn:c.name)+'</b><small>'+esc(c.services.slice(0,4).join(" · "))+'</small></span><i>→</i></button>':"")+(direct.length?'<div class="suggestion-heading">MATCHING LISTINGS</div>'+direct.map(p=>'<button type="button" class="suggestion-row" data-profile="'+esc(p.id)+'"><span>⌖</span><span><b>'+esc(p.name)+'</b><small>'+esc(p.area+" · "+p.category)+'</small></span><i>↗</i></button>':""):'<p class="suggestion-help">No exact listing yet. Try a broader service name or describe what you need.</p>');panel.classList.add("visible");}
+  function installExtraUI(){const search=$("searchForm");if(search&&!$("searchSuggestions")){const box=document.createElement("div");box.id="searchSuggestions";box.className="search-suggestions";search.insertAdjacentElement("afterend",box);const input=$("serviceSearch");input.addEventListener("focus",showSuggestions);input.addEventListener("input",()=>{showSuggestions();filterProviders();});document.addEventListener("click",e=>{if(!search.contains(e.target)&&!box.contains(e.target))box.classList.remove("visible");});}
+    const toolbar=document.querySelector(".directory-toolbar");if(toolbar&&!$("sortSelect")){const sort=document.createElement("label");sort.className="filter-label";sort.innerHTML='Sort <select id="sortSelect"><option value="relevance">Best match</option><option value="name">Name A–Z</option><option value="area">Area A–Z</option></select>';toolbar.appendChild(sort);const saved=document.createElement("label");saved.className="saved-filter";saved.innerHTML='<input id="savedOnly" type="checkbox"> Saved only';toolbar.appendChild(saved);}
+    const join=$("registerInterest");if(join)join.textContent="Open provider registration guide ↗";
+    const joinSection=$("join");if(joinSection){const b=document.createElement("p");b.className="registration-note";b.textContent="Registration is not connected to a database yet. To be listed, prepare your business name, public phone, service categories, coverage areas and proof of business identity for review.";joinSection.querySelector(".join-content")?.appendChild(b);}
+    if(!$("detailModal")){const m=document.createElement("div");m.id="detailModal";m.className="modal-root";document.body.appendChild(m);}
+    const directory=$("directory");if(directory&&!$("directory-help")){const help=document.createElement("div");help.id="directory-help";help.className="directory-help";help.innerHTML='<b>How to use this directory</b><span>Search by service or business name → filter by area/category → open View details → call or prepare a message. Always confirm price, availability and service coverage directly.</span>';directory.querySelector(".directory-toolbar")?.insertAdjacentElement("beforebegin",help);}
+    const req=document.createElement("button");req.className="floating-request";req.type="button";req.textContent="＋ Describe your service need";req.addEventListener("click",()=>openRequest($("serviceSearch")?.value||""));document.body.appendChild(req);
+  }
+  function initEvents(){
+    $("searchForm")?.addEventListener("submit",e=>{e.preventDefault();$("searchSuggestions")?.classList.remove("visible");mapBoundsMode=false;filterProviders();$("directory")?.scrollIntoView({behavior:"smooth"});});
+    $("areaSelect")?.addEventListener("change",e=>{mapBoundsMode=false;focusArea(e.target.value);filterProviders();});
+    $("categoryFilter")?.addEventListener("change",filterProviders);
+    $("sortSelect")?.addEventListener("change",filterProviders);
+    $("savedOnly")?.addEventListener("change",filterProviders);
+    $("areaChips")?.addEventListener("click",e=>{const b=e.target.closest("[data-area]");if(b){mapBoundsMode=false;focusArea(b.dataset.area);filterProviders();}});
+    document.querySelectorAll(".category-card").forEach(b=>b.addEventListener("click",()=>{const name=b.dataset.category;$("serviceSearch").value=name;filterProviders();$("directory")?.scrollIntoView({behavior:"smooth"});}));
+    document.querySelectorAll(".view-button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".view-button").forEach(x=>x.classList.toggle("active",x===b));if(b.dataset.view==="map"){$("explore")?.scrollIntoView({behavior:"smooth"});setTimeout(()=>map?.invalidateSize(),350);}else $("directory")?.scrollIntoView({behavior:"smooth"});}));
+    $("searchMapArea")?.addEventListener("click",()=>{if(!map){toast("Map unavailable. Reload the page.");return;}mapBoundsMode=true;const list=filterProviders();$("directory")?.scrollIntoView({behavior:"smooth"});toast(list.length+" listing(s) in the visible map area.");});
+    $("providerResults")?.addEventListener("click",e=>{const fav=e.target.closest("[data-favorite]");if(fav){const id=fav.dataset.favorite;favorites.has(id)?favorites.delete(id):favorites.add(id);saveFavorites();filterProviders();toast(favorites.has(id)?"Saved to your favourites":"Removed from saved list");return;}const detail=e.target.closest("[data-profile]");if(detail)openProfile(detail.dataset.profile);});
+    $("searchSuggestions")?.addEventListener("click",e=>{const s=e.target.closest("[data-suggest]");if(s){$("serviceSearch").value=s.dataset.suggest;$("searchSuggestions").classList.remove("visible");filterProviders();$("directory")?.scrollIntoView({behavior:"smooth"});return;}const c=e.target.closest("[data-category-suggest]");if(c){$("serviceSearch").value=c.dataset.categorySuggest;$("searchSuggestions").classList.remove("visible");filterProviders();$("directory")?.scrollIntoView({behavior:"smooth"});return;}const p=e.target.closest("[data-profile]");if(p)openProfile(p.dataset.profile);});
+    $("detailModal")?.addEventListener("click",e=>{if(e.target.closest("[data-close-modal]")){closeModal();return;}const req=e.target.closest("[data-request-provider]");if(req)openRequest("",req.dataset.requestProvider);});
+    $("registerInterest")?.addEventListener("click",()=>{openRequest("Provider registration interest — please contact me about listing my home-service business.");});
+    document.addEventListener("click",e=>{const b=e.target.closest("[data-suggest]");if(b&&!$("searchSuggestions")?.contains(b)){$("serviceSearch").value=b.dataset.suggest;filterProviders();$("directory")?.scrollIntoView({behavior:"smooth"});}});
+    const languageToggle=$("languageToggle");languageToggle?.addEventListener("click",()=>{activeLanguage=activeLanguage==="en"?"bn":"en";document.documentElement.lang=activeLanguage;languageToggle.textContent=activeLanguage==="bn"?"English":"বাংলা";document.querySelectorAll("[data-en][data-bn]").forEach(el=>{el.innerHTML=el.dataset[activeLanguage];});$("serviceSearch").placeholder=activeLanguage==="bn"?"এসি মেরামত, ইলেকট্রিশিয়ান, প্লাম্বার...":"AC repair, electrician, plumber...";});
+    $("mobileMenu")?.addEventListener("click",()=>document.querySelector(".desktop-nav")?.classList.toggle("open"));
+    document.querySelectorAll(".desktop-nav a").forEach(a=>a.addEventListener("click",()=>document.querySelector(".desktop-nav")?.classList.remove("open")));
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+  }
+  installExtraUI();if(window.L)initMap();else{const s=document.querySelector('script[src*="leaflet.js"]');if(s)s.addEventListener("load",initMap,{once:true});}
+  initEvents();renderCards(providers);renderMarkers(providers);
 })();
