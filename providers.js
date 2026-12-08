@@ -9,7 +9,7 @@ window.DHAKA_HOMEFINDER_PROVIDERS = [
     area:"Tejgaon", mapArea:"Tejgaon",
     address:"90 Kazi Nazrul Islam Avenue, Dhaka 1215",
     phone:"+8801882506410", website:"",
-    sourceUrl:"https://findinbd.com/dhaka/home-services",
+    image:"https://graph.facebook.com/101885512069013/picture?type=large", imageVerified:true, imageAlt:"Dhaka AC Solution business profile photo from its matching Facebook business page", imageSource:"Dhaka AC Solution public business page — https://www.glonstruct.com/BD/Dhaka/101885512069013/Dhaka-AC-Solution", sourceUrl:"https://findinbd.com/dhaka/home-services",
     sourceLabel:"FindInBD public directory",
     rating:5,reviewCount:190,ratingSource:"Google Maps listing snapshot",status:"Not Verified", note:"Public directory lead; contact and service availability not independently confirmed."
   },
