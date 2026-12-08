@@ -21,7 +21,7 @@ A bilingual, mobile-first home-services discovery directory for Dhaka, Banglades
 
 ## Provider data and trust policy
 
-The current dataset contains 23 public listing leads collected from public business websites, public directory entries and public map listings. These are leads for discovery, **not independently verified recommendations**. Every provider is displayed as **Not Verified**. The site does not publish ratings, reviews, prices or availability as its own claims.
+The current dataset contains 30 public listing leads collected from public business websites, public directory entries and public map listings. These are leads for discovery, **not independently verified recommendations**. Every provider is displayed as **Not Verified**. A small number of listings display third-party public rating snapshots with their source label and review count. These are not Dhaka HomeFinder ratings and may change. Listings without sourced rating data show no rating. The site does not fabricate customer reviews, prices or availability.
 
 Map markers represent approximate neighbourhood centres, not exact business coordinates or a technician's live location. Where a public listing provides only an area rather than a complete street address, that limitation remains visible in the listing. A service category guide describes common job types; it does not claim that every listed provider offers every item in that guide.
 
