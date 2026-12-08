@@ -105,7 +105,7 @@
     "Gardening & Landscaping":[categoryImages["Gardening & Landscaping"],categoryImages["Interior Design & Renovation"],categoryImages["General Home Services"]]
   };
   function providerImage(p){
-    if(p.image)return p.image;
+    if(p.imageVerified===true&&p.image)return p.image;
     const pool=providerPhotoPools[p.category]||[categoryImages[p.category]||categoryImages["General Home Services"]];
     const hash=String(p.id||p.name||"").split("").reduce((n,ch)=>n+ch.charCodeAt(0),0);
     return pool[hash%pool.length];
