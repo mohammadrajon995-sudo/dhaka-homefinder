@@ -161,11 +161,12 @@
   function applyBengaliInterface(){
     activeLanguage="bn";document.documentElement.lang="bn";
     document.querySelectorAll(".category-card h3").forEach(el=>{const c=categories.find(x=>x.name===el.closest(".category-card")?.dataset.category);if(c)el.textContent=c.bn;});
+    document.querySelectorAll(".area-chip").forEach(b=>{const names={"":"পুরো ঢাকা","Mirpur":"মিরপুর","Uttara":"উত্তরা","Dhanmondi":"ধানমন্ডি","Mohammadpur":"মোহাম্মদপুর","Bashundhara":"বসুন্ধরা"};if(names[b.dataset.area]!==undefined)b.textContent=names[b.dataset.area];});
     document.querySelectorAll("[data-en][data-bn]").forEach(el=>{el.innerHTML=el.dataset.bn;});
     const toggle=$("languageToggle");if(toggle)toggle.remove();
-    const category=$("categoryFilter");if(category)Array.from(category.options).forEach(o=>{if(!o.value)o.textContent="সব ধরনের সেবা";else{const c=categories.find(x=>x.name===o.textContent);if(c)o.textContent=c.bn;}});
+    const category=$("categoryFilter");if(category)Array.from(category.options).forEach(o=>{if(!o.value)o.textContent="সব ধরনের সেবা";else{const c=categories.find(x=>x.name===o.textContent);if(c){o.value=c.name;o.textContent=c.bn;}}});
     const areaNames={"Mirpur":"মিরপুর","Uttara":"উত্তরা","Mohammadpur":"মোহাম্মদপুর","Dhanmondi":"ধানমন্ডি","Bashundhara":"বসুন্ধরা","Gulshan":"গুলশান","Banani":"বনানী","Badda":"বাড্ডা","Rampura":"রামপুরা","Motijheel":"মতিঝিল","Jatrabari":"যাত্রাবাড়ী","Old Dhaka":"পুরান ঢাকা","Tejgaon":"তেজগাঁও","Agargaon":"আগারগাঁও","Shewrapara":"শেওড়াপাড়া"};
-    const area=$("areaSelect");if(area)Array.from(area.options).forEach(o=>{if(areaNames[o.value])o.textContent=areaNames[o.value];});
+    const area=$("areaSelect");if(area)Array.from(area.options).forEach(o=>{const original=o.value||o.textContent;if(areaNames[original]){o.value=original;o.textContent=areaNames[original];}});
   }
   buildAppWorkspace();applyBengaliInterface();
   installExtraUI();if(window.L)initMap();else{const s=document.querySelector('script[src*="leaflet.js"]');if(s)s.addEventListener("load",initMap,{once:true});}
