@@ -242,3 +242,84 @@ h1{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(25
     transition-duration:.01ms!important;
   }
 }
+
+
+/* Mobile-first navigation and touch ergonomics */
+.mobile-bottom-nav{display:none}
+@media(max-width:760px){
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  .mobile-bottom-nav{
+    position:fixed;left:0;right:0;bottom:0;z-index:1800;
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    min-height:62px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+    background:#fff;border-top:1px solid #e3eae1;
+    box-shadow:0 -5px 20px #102b1b0d;
+  }
+  .mobile-bottom-nav a{
+    display:flex;min-width:0;min-height:48px;align-items:center;justify-content:center;
+    flex-direction:column;gap:2px;border-radius:9px;color:#5f7568;
+  }
+  .mobile-bottom-nav a:active{background:#eef5e9}
+  .mobile-bottom-nav a span{font-size:20px;line-height:1.1;color:#315b3c}
+  .mobile-bottom-nav a small{font-size:10px;font-weight:700;white-space:nowrap}
+  .floating-request{display:none}
+  .site-header{position:sticky;top:0}
+  .announcement{font-size:9px;padding:0 8px;text-align:center}
+  .hero{padding:14px 12px 16px}
+  .hero h1{font-size:clamp(25px,6vw,32px);line-height:1.35}
+  .hero-copy{font-size:12px;line-height:1.7}
+  .search-panel{gap:4px;padding:8px}
+  .search-field{min-height:48px}
+  .field-wrap input,.field-wrap select{font-size:14px;min-height:30px}
+  .search-button{min-height:48px;font-size:13px}
+  .app-workspace{gap:10px;margin-top:8px}
+  .app-sidebar{padding:9px}
+  .app-sidebar .category-card{min-height:44px}
+  .app-content .directory-section{padding:14px 11px}
+  .app-content .directory-toolbar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .app-content .result-count{grid-column:1/-1;font-size:12px}
+  .app-content .filter-label{display:grid;gap:5px;align-items:start;font-size:10px}
+  .app-content .filter-label select{width:100%;max-width:none;min-height:42px;font-size:12px}
+  .app-content .view-switch{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+  .app-content .view-button{min-height:42px;font-size:12px}
+  .app-content .provider-grid{grid-template-columns:1fr;gap:10px}
+  .app-content .provider-card{
+    display:grid;grid-template-columns:minmax(100px,31%) minmax(0,1fr);
+    align-items:start;gap:0 10px;padding:10px;min-height:0;
+    border-radius:12px;box-shadow:0 2px 10px #102b1b08;
+  }
+  .app-content .provider-image-wrap{
+    grid-column:1;grid-row:1 / span 7;align-self:stretch;
+    aspect-ratio:auto;height:100%;min-height:150px;border-radius:8px;overflow:hidden;
+  }
+  .app-content .provider-image{height:100%;min-height:150px;aspect-ratio:auto;object-fit:cover}
+  .app-content .provider-image-wrap>span{font-size:7px;left:4px;right:4px;bottom:4px;text-align:center;padding:4px}
+  .app-content .provider-card-top,.app-content .provider-rating,
+  .app-content .provider-card h3,.app-content .provider-services,
+  .app-content .provider-detail{grid-column:2;min-width:0;margin-left:0;margin-right:0}
+  .app-content .provider-card-top{margin-top:0;display:flex;align-items:flex-start}
+  .app-content .provider-category{font-size:9px;line-height:1.4}
+  .app-content .provider-status{font-size:8px;padding:3px 6px}
+  .app-content .provider-rating{margin-top:5px;margin-bottom:2px;font-size:9px}
+  .app-content .provider-card h3{font-size:14px;line-height:1.35;margin:4px 0}
+  .app-content .provider-services{font-size:10px;line-height:1.5;margin-bottom:5px}
+  .app-content .provider-detail{font-size:10px;line-height:1.45;margin:3px 0;overflow-wrap:anywhere}
+  .app-content .provider-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0 0;padding:0}
+  .app-content .provider-action{min-height:42px;font-size:11px;padding:8px 7px;border-radius:7px}
+  .app-content .map-section{padding:14px 12px}
+  .app-content .map-frame{height:250px}
+  .app-content .area-chips{gap:6px}
+  .app-content .area-chip{min-height:38px;font-size:10px}
+  .app-content .how-section,.app-content .join-section,.app-content .about-section{padding:16px 13px}
+  .modal-root{align-items:flex-end}
+  .profile-panel{width:100%;max-height:calc(100dvh - 8px);border-radius:16px 16px 0 0}
+  .profile-main{padding:15px 13px}
+  .profile-map-panel iframe{height:210px}
+  .modal-close{width:42px;height:42px}
+}
+@media(max-width:360px){
+  .app-content .provider-card{grid-template-columns:96px minmax(0,1fr);gap:0 8px}
+  .app-content .provider-card h3{font-size:13px}
+  .app-content .provider-detail{font-size:9px}
+  .mobile-bottom-nav a small{font-size:9px}
+}
