@@ -323,3 +323,17 @@ h1{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(25
   .app-content .provider-detail{font-size:9px}
   .mobile-bottom-nav a small{font-size:9px}
 }
+
+
+/* Smart search + richer business profile presentation */
+.profile-trust-strip{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.profile-trust-strip span{display:inline-flex;padding:6px 9px;border-radius:30px;background:#f2f5ef;color:#596b59;font-size:9px;font-weight:700}
+.profile-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 20px}
+.profile-summary-grid>div{padding:12px;border:1px solid #e5ebe1;border-radius:8px;min-width:0}
+.profile-summary-grid small{display:block;color:#879386;font-size:8px;letter-spacing:.04em;margin-bottom:5px}
+.profile-summary-grid b{display:block;color:#304a35;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.profile-section-title{margin-top:20px}
+.profile-main h3{margin-top:22px}
+.profile-map-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.profile-map-heading span{font-size:9px;color:#72806f}
+@media(max-width:600px){.profile-summary-grid{grid-template-columns:1fr 1fr}.profile-summary-grid>div:last-child{grid-column:1/-1}.profile-trust-strip span{font-size:8px}}
