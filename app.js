@@ -118,7 +118,7 @@
         provider.name, provider.category, provider.area, provider.address,
         ...(provider.services || []), ...(provider.aliases || [])
       ].join(" ").toLowerCase();
-      const queryTokens = query.split(/\\s+/).filter((token) => token && !["near", "nearby", "in", "at", "around", "service", "services"].includes(token));
+      const queryTokens = query.split(/\s+/).filter((token) => token && !["near", "nearby", "in", "at", "around", "service", "services"].includes(token));
       const queryMatch = !queryTokens.length || queryTokens.every((token) => searchable.includes(token));
       const areaMatch = providerMatchesArea(provider, area);
       const categoryMatch = !category || provider.category === category;
