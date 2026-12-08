@@ -91,3 +91,6 @@ body.modal-open{overflow:hidden}
 @media(max-width:600px){.search-suggestions{width:100%;margin-top:-4px}.directory-help{display:grid;gap:5px}.directory-help b{white-space:normal}.modal-root{padding:8px}.modal-panel{padding:22px 18px;max-height:94vh}.profile-facts{grid-template-columns:1fr;gap:12px}.floating-request{right:12px;bottom:12px;padding:12px 14px;font-size:9px}.request-panel form{gap:10px}}
 
 .service-topic{border:1px solid #dce8d7;background:#f6faf3;color:#345d3c;border-radius:4px;padding:8px 10px;font-size:9px;cursor:pointer}.service-topic:hover{background:#e5f2dc;border-color:#a9ca98}
+
+/* Source-attributed public ratings */
+.provider-rating,.profile-rating{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 0 12px;color:#62746a;font-size:10px}.provider-rating strong,.profile-rating strong{color:#9a6a13;font-size:12px}.provider-rating span,.profile-rating span{color:#829087;font-size:9px}.provider-rating.no-rating,.profile-rating.no-rating{color:#829087;font-style:italic}.profile-rating{padding:10px 12px;background:#f4f7ef;border:1px solid #e5ecdf;border-radius:5px;margin:14px 0}
