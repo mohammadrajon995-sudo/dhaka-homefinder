@@ -6,22 +6,22 @@ A bilingual, mobile-first home-services discovery directory for Dhaka, Banglades
 
 ## Current experience
 
-- Responsive homepage with nine service categories and English/Bangla interface toggle
+- Responsive homepage with 24 service categories and English/Bangla interface toggle
 - Live search suggestions, popular searches, category suggestions and matching public listings
 - Service guides for AC/appliances, electrical, plumbing, cleaning/pest, furniture, moving, painting/renovation, security/technology and general home services
 - Search using English, Bangla and common Banglish terms from the provider dataset
 - Dhaka area selector with expanded neighbourhood coverage and quick area filters
 - Category, area, saved-provider and sort filters
-- Provider detail modal with published services, address, phone, source links, status and a practical pre-hiring checklist
+- Provider detail panel with category image, published services, address, phone/email where available, source links, status, Google Maps preview and a practical pre-hiring checklist
 - Save/favourite provider list (stored locally in the visitor's browser)
-- Leaflet + OpenStreetMap with approximate neighbourhood listing clusters and clickable provider names
+- Leaflet + OpenStreetMap with approximate neighbourhood listing clusters and clickable provider names; each provider profile opens a side-by-side map preview
 - Service request builder that prepares a message for the selected provider and lets the visitor copy it or open WhatsApp
 - Provider listing request guide that prepares a message for RAJON NEURAL
 - Responsive layout, empty-search suggestions and a floating service-request shortcut
 
 ## Provider data and trust policy
 
-The current dataset contains 30 public listing leads collected from public business websites, public directory entries and public map listings. These are leads for discovery, **not independently verified recommendations**. Every provider is displayed as **Not Verified**. A small number of listings display third-party public rating snapshots with their source label and review count. These are not Dhaka HomeFinder ratings and may change. Listings without sourced rating data show no rating. The site does not fabricate customer reviews, prices or availability.
+The current dataset contains 79 public listing leads collected from public business websites, public directory entries and public map listings. These are leads for discovery, **not independently verified recommendations**. Every provider is displayed as **Not Verified**. A small number of listings display third-party public rating snapshots with their source label and review count. These are not Dhaka HomeFinder ratings and may change. Listings without sourced rating data show no rating. The site does not fabricate customer reviews, prices or availability.
 
 Map markers represent approximate neighbourhood centres, not exact business coordinates or a technician's live location. Where a public listing provides only an area rather than a complete street address, that limitation remains visible in the listing. A service category guide describes common job types; it does not claim that every listed provider offers every item in that guide.
 
@@ -77,3 +77,8 @@ A RAJON NEURAL initiative.
 ## Directory expansion — 8 December 2026
 
 The directory has been expanded to 52 public listing leads across appliance repair, electrical, plumbing, cleaning, pest control, moving, interior design, renovation, water purifier and tank services. Ratings and review counts are public listing snapshots where available; unrated providers remain unrated. Business information is not verified by Dhaka HomeFinder. Map markers currently indicate approximate neighbourhood clusters, not exact business coordinates. Confirm provider details directly before hiring.
+
+
+## Expanded service categories and images
+
+The directory currently has 79 public listing leads across 24 home-service categories. Provider cards use representative category imagery unless a business-specific image is explicitly provided; representative images are not evidence that the pictured worker, premises or equipment belong to the listed provider. Clicking a provider card opens its profile beside a Google Maps search preview. Map results may be approximate and must be checked before travelling. Several categories are still awaiting researched local provider listings; the directory is not an exhaustive register of every Dhaka business.
