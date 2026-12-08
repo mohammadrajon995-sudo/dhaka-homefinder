@@ -89,7 +89,20 @@
     "Moving & Installation":[categoryImages["Moving & Installation"],categoryImages["Carpentry & Furniture"],categoryImages["General Home Services"]],
     "Painting & Renovation":[categoryImages["Painting & Renovation"],categoryImages["Interior Design & Renovation"],categoryImages["Tiles, Marble & Flooring"]],
     "Security & Technology":[categoryImages["Security & Technology"],categoryImages["Computer, Mobile & IT Support"],categoryImages["Electronics & TV Repair"]],
-    "General Home Services":[categoryImages["General Home Services"],categoryImages["Cleaning & Pest Control"],categoryImages["Carpentry & Furniture"]]
+    "General Home Services":[categoryImages["General Home Services"],categoryImages["Cleaning & Pest Control"],categoryImages["Carpentry & Furniture"]],
+    "Laundry & Dry Cleaning":[categoryImages["Laundry & Dry Cleaning"],categoryImages["Cleaning & Pest Control"],categoryImages["Water Purifier & Tank Services"]],
+    "Electronics & TV Repair":[categoryImages["Electronics & TV Repair"],categoryImages["Computer, Mobile & IT Support"],categoryImages["AC & Home Appliance Repair"]],
+    "Computer, Mobile & IT Support":[categoryImages["Computer, Mobile & IT Support"],categoryImages["Electronics & TV Repair"],categoryImages["Security & Technology"]],
+    "Solar, IPS & Generator Services":[categoryImages["Solar, IPS & Generator Services"],categoryImages["Electrical Services"],categoryImages["Security & Technology"]],
+    "Glass, Aluminium & Metalwork":[categoryImages["Glass, Aluminium & Metalwork"],categoryImages["Carpentry & Furniture"],categoryImages["Interior Design & Renovation"]],
+    "Locksmith & Door Services":[categoryImages["Locksmith & Door Services"],categoryImages["Carpentry & Furniture"],categoryImages["Security & Technology"]],
+    "Curtains, Blinds & Mosquito Nets":[categoryImages["Curtains, Blinds & Mosquito Nets"],categoryImages["Interior Design & Renovation"],categoryImages["Carpentry & Furniture"]],
+    "Tiles, Marble & Flooring":[categoryImages["Tiles, Marble & Flooring"],categoryImages["Interior Design & Renovation"],categoryImages["Painting & Renovation"]],
+    "Waterproofing & Roof Repair":[categoryImages["Waterproofing & Roof Repair"],categoryImages["Painting & Renovation"],categoryImages["General Home Services"]],
+    "Kitchen & Gas Services":[categoryImages["Kitchen & Gas Services"],categoryImages["AC & Home Appliance Repair"],categoryImages["Plumbing & Water Services"]],
+    "Septic & Drainage Services":[categoryImages["Septic & Drainage Services"],categoryImages["Plumbing & Water Services"],categoryImages["Cleaning & Pest Control"]],
+    "Lift, Elevator & Fire Safety":[categoryImages["Lift, Elevator & Fire Safety"],categoryImages["Security & Technology"],categoryImages["Electrical Services"]],
+    "Gardening & Landscaping":[categoryImages["Gardening & Landscaping"],categoryImages["Interior Design & Renovation"],categoryImages["General Home Services"]]
   };
   function providerImage(p){
     if(p.image)return p.image;
