@@ -8,7 +8,7 @@
   <meta property="og:title" content="Dhaka HomeFinder | ঢাকার স্থানীয় হোম সার্ভিস ডিরেক্টরি" />
   <meta property="og:description" content="ঢাকায় AC repair, electrician, plumbing, cleaning ও অন্যান্য স্থানীয় সেবা ক্যাটাগরি এবং এলাকা অনুযায়ী খুঁজুন।" />
   <meta property="og:type" content="website" />
-  <title>Dhaka HomeFinder | ঢাকার হোম সার্ভিস ও স্থানীয় ব্যবসার ডিরেক্টরি</title>
+  <title>Dhaka HomeFinder | ঢাকার হোম সার্ভিস ডিরেক্টরি</title>
   <link rel="preconnect" href="https://unpkg.com" />
   <link rel="preconnect" href="https://tile.openstreetmap.org" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
@@ -18,6 +18,14 @@
   <meta name="twitter:card" content="summary" />
   <meta name="author" content="RAJON NEURAL" />
   <meta property="og:locale" content="bn_BD" />
+
+  <style>
+    .seo-service-section{background:#f5f8f7}
+    .seo-service-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:28px}
+    .seo-service-links a{display:block;padding:16px 18px;border:1px solid #d8e3df;border-radius:12px;background:#fff;color:#18312d;text-decoration:none;font-weight:600;transition:transform .2s,border-color .2s}
+    .seo-service-links a:hover,.seo-service-links a:focus-visible{transform:translateY(-2px);border-color:#087c66;outline-offset:3px}
+    .seo-service-all{display:inline-flex;margin-top:22px;color:#087c66;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  </style>
   <link rel="stylesheet" href="./styles.css" />
   <link rel="stylesheet" href="./growth.css" />
 </head>
@@ -74,6 +82,23 @@
         <button class="category-card" data-category="Lift, Elevator & Fire Safety"><span class="category-number">23</span><span class="category-icon">⇅</span><h3>Lift & Fire<br>Safety</h3><p>Elevator and safety systems</p><span class="card-arrow">↗</span></button>
         <button class="category-card" data-category="Gardening & Landscaping"><span class="category-number">24</span><span class="category-icon">❀</span><h3>Gardening &<br>Landscaping</h3><p>Rooftop gardens and plant care</p><span class="card-arrow">↗</span></button>
       </div>
+    </section>
+    <section class="section seo-service-section" id="service-directory" aria-labelledby="serviceDirectoryTitle">
+      <div class="section-heading">
+        <div><div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span>সরাসরি সেবা ক্যাটাগরি</div><h2 id="serviceDirectoryTitle">ঢাকার জনপ্রিয় হোম সার্ভিস</h2></div>
+        <p>প্রয়োজনীয় সেবার বিস্তারিত ক্যাটাগরি দেখুন এবং Dhaka HomeFinder directory থেকে স্থানীয় সেবাদাতার তথ্য খুঁজুন।</p>
+      </div>
+      <nav class="seo-service-links" aria-label="Dhaka home service categories">
+        <a href="./services/ac-repair-dhaka/">AC Repair ও AC Servicing</a>
+        <a href="./services/electrician-dhaka/">Electrician ও Electrical Services</a>
+        <a href="./services/plumber-dhaka/">Plumber ও Plumbing Services</a>
+        <a href="./services/home-cleaning-dhaka/">Home Cleaning ও Deep Cleaning</a>
+        <a href="./services/pest-control-dhaka/">Pest Control Services</a>
+        <a href="./services/home-shifting-dhaka/">Home Shifting ও Moving Services</a>
+        <a href="./services/cctv-installation-dhaka/">CCTV Installation ও Security Camera</a>
+        <a href="./services/interior-design-dhaka/">Home &amp; Office Interior Design</a>
+      </nav>
+      <a class="seo-service-all" href="./services/">সব সার্ভিস ক্যাটাগরি দেখুন ↗</a>
     </section>
     <section class="map-section" id="explore"><div class="map-copy"><div class="eyebrow"><span class="eyebrow-line"></span>এলাকাভিত্তিক সেবা খুঁজুন</div><h2 data-en="আপনার এলাকা থেকেই<br>সেবা খোঁজা শুরু করুন।" data-bn="আপনার এলাকা থেকেই<br>শুরু হোক খোঁজ।">আপনার এলাকা থেকেই<br>সেবা খোঁজা শুরু করুন।</h2><p data-en="ঢাকার মানচিত্রে এলাকা বেছে নিয়ে কাছাকাছি সেবাদাতা খুঁজুন। মানচিত্রের চিহ্নগুলো এলাকার আনুমানিক তালিকা বোঝায়, নির্দিষ্ট দোকানের অবস্থান নয়।" data-bn="ম্যাপে ঢাকা ঘুরে দেখুন। এলাকা বেছে নিয়ে সার্ভিস খুঁজুন। প্রকৃত ব্যবসা যাচাই করে যুক্ত হওয়ার সাথে সাথে ম্যাপে সেবাদাতার অবস্থান দেখানো হবে।">ঢাকা দেখুন on the map. Choose an area to focus your search and see where the directory is growing. Provider pins will appear as real businesses are reviewed and added.</p><div class="map-area-label">দ্রুত এলাকা নির্বাচন</div><div class="area-chips" id="areaChips"><button class="area-chip active" data-area="">All Dhaka</button><button class="area-chip" data-area="Mirpur">Mirpur</button><button class="area-chip" data-area="Uttara">Uttara</button><button class="area-chip" data-area="Dhanmondi">Dhanmondi</button><button class="area-chip" data-area="Mohammadpur">Mohammadpur</button><button class="area-chip" data-area="Bashundhara">Bashundhara</button></div><div class="map-legend"><span class="legend-dot"></span><span data-en="Approximate neighbourhood clusters · Public listings only" data-bn="ঢাকার মানচিত্র · সেবাদাতার তালিকা শীঘ্রই যুক্ত হবে">Dhaka city map · Provider listings coming soon</span></div></div><div class="map-frame"><div class="map-topbar"><span><i></i> ঢাকা শহরের মানচিত্র</span><button class="map-live map-search-button" id="searchMapArea" type="button">এই এলাকায় খুঁজুন ↗</button></div><div id="map" role="application" aria-label="Map of Dhaka city"></div><div class="map-overlay-note"><span>⌖</span><div><b id="mapAreaTitle">ঢাকা দেখুন</b><small id="mapAreaText">এলাকা বেছে নিলে মানচিত্রে দেখাবে</small></div></div></div></section>
     <section class="directory-section" id="directory">
