@@ -200,6 +200,9 @@ alter table public.admin_audit_log enable row level security;
 drop policy if exists "Public reads active categories" on public.service_categories;
 create policy "Public reads active categories" on public.service_categories
 for select to anon, authenticated using (is_active = true);
+drop policy if exists "Admins manage categories" on public.service_categories;
+create policy "Admins manage categories" on public.service_categories
+for all to authenticated using (public.is_homefinder_admin()) with check (public.is_homefinder_admin());
 
 drop policy if exists "Users read own profile or admins read all" on public.profiles;
 create policy "Users read own profile or admins read all" on public.profiles
@@ -291,9 +294,12 @@ grant usage on schema public to anon, authenticated;
 grant select on public.service_categories to anon, authenticated;
 grant select on public.providers, public.provider_services, public.provider_reviews to anon, authenticated;
 grant insert on public.service_requests to anon, authenticated;
-grant select, insert, update on public.profiles to authenticated;
+-- Users may update only basic profile fields; role is intentionally not client-editable.
+revoke insert, update on public.profiles from authenticated;
+grant update (full_name, phone, updated_at) on public.profiles to authenticated;
 grant select, insert, update on public.providers, public.provider_services to authenticated;
-grant select, insert on public.provider_reviews to authenticated;
+grant insert, update, delete on public.service_categories to authenticated;
+grant select, insert, update, delete on public.provider_reviews to authenticated;
 grant select, insert, update, delete on public.provider_favorites to authenticated;
 grant select, insert, update on public.service_requests to authenticated;
 grant select, insert on public.admin_audit_log to authenticated;
