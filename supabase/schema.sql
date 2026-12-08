@@ -59,6 +59,18 @@ create index if not exists providers_area_idx on public.providers (area);
 create index if not exists providers_status_idx on public.providers (verification_status, is_published);
 create index if not exists providers_owner_idx on public.providers (owner_id);
 
+-- Public views expose only fields intended for visitors.
+-- Internal ownership and verification notes remain protected in base tables.
+create or replace view public.public_providers
+with (security_invoker = true)
+as
+select id, business_name, slug, description, public_phone, whatsapp_phone,
+       public_email, website_url, address_public, area, service_areas,
+       latitude, longitude, verification_status, verified_at, source_url,
+       created_at, updated_at
+from public.providers
+where is_published = true and verification_status <> 'rejected';
+
 create table if not exists public.provider_services (
   id uuid primary key default gen_random_uuid(),
   provider_id uuid not null references public.providers(id) on delete cascade,
@@ -75,6 +87,15 @@ create table if not exists public.provider_services (
 );
 create index if not exists provider_services_provider_idx on public.provider_services (provider_id);
 create index if not exists provider_services_category_idx on public.provider_services (category_id);
+
+create or replace view public.public_provider_services
+with (security_invoker = true)
+as
+select s.id, s.provider_id, s.category_id, s.service_name, s.description,
+       s.price_min_bdt, s.price_max_bdt, s.price_note, s.created_at
+from public.provider_services s
+join public.providers p on p.id = s.provider_id
+where p.is_published = true and p.verification_status <> 'rejected';
 
 create table if not exists public.service_requests (
   id uuid primary key default gen_random_uuid(),
@@ -215,9 +236,7 @@ create policy "Admins manage profiles" on public.profiles
 for all to authenticated using (public.is_homefinder_admin()) with check (public.is_homefinder_admin());
 
 drop policy if exists "Public reads published providers" on public.providers;
-create policy "Public reads published providers" on public.providers
-for select to anon, authenticated
-using (is_published = true and verification_status <> 'rejected');
+drop policy if exists "Public reads services of published providers" on public.provider_services;
 drop policy if exists "Provider reads own profile" on public.providers;
 create policy "Provider reads own profile" on public.providers
 for select to authenticated using (owner_id = auth.uid());
@@ -292,7 +311,10 @@ for insert to authenticated with check (public.is_homefinder_admin());
 
 grant usage on schema public to anon, authenticated;
 grant select on public.service_categories to anon, authenticated;
-grant select on public.providers, public.provider_services, public.provider_reviews to anon, authenticated;
+revoke all on public.providers, public.provider_services from anon;
+grant select on public.public_providers, public.public_provider_services to anon, authenticated;
+grant select on public.providers, public.provider_services to authenticated;
+grant select on public.provider_reviews to anon, authenticated;
 grant insert on public.service_requests to anon, authenticated;
 -- Users may update only basic profile fields; role is intentionally not client-editable.
 revoke insert, update on public.profiles from authenticated;
