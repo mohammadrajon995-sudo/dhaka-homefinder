@@ -98,6 +98,6 @@ Only business-published photos matched to the provider's own website are display
 
 The live source dataset contains **101 provider records across 24 service categories**. All 101 records currently carry the **Not Verified** status. The directory is a collection of public listing leads, not an endorsement or independently verified provider register.
 
-Only **4 of 101** records currently have a business-specific image marked `imageVerified: true`: Reliable AC Service Ltd. and Saifa Plumbing. The remaining 97 profiles intentionally use an unavailable-photo placeholder. Do not replace that placeholder with generic stock photography or another provider's image. Add a provider image only after confirming that the image is published by, or clearly attributable to, the exact business and recording its source.
+Only **4 of 101** records currently have a business-specific image marked `imageVerified: true`: Reliable AC Service Ltd., Saifa Plumbing, Pro Movers BD and Ashraf Furniture. The remaining 97 profiles intentionally use an unavailable-photo placeholder. Do not replace that placeholder with generic stock photography or another provider's image. Add a provider image only after confirming that the image is published by, or clearly attributable to, the exact business and recording its source.
 
 The project is maintained as a static GitHub Pages site. Changes are reviewed on a feature branch before they are merged into the public site.
