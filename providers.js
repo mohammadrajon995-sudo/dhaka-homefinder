@@ -31,7 +31,7 @@ window.DHAKA_HOMEFINDER_PROVIDERS = [
     area:"Mohammadpur", mapArea:"Mohammadpur",
     address:"1/13, Iqbal Road, Mohammadpur, Dhaka 1205",
     phone:"+8801824283141", website:"https://acservice.bd/",
-    image:"https://acservice.bd/wp-content/uploads/hero-ac-technician-dhaka.webp", imageVerified:true, imageSource:"Official business website — https://acservice.bd/",
+    image:"https://acservice.bd/wp-content/uploads/hero-ac-technician-dhaka.webp", imageVerified:true, imageAlt:"Air conditioning technician servicing an AC unit", imageSource:"Official business website — https://acservice.bd/",
     sourceUrl:"https://acservice.bd/",
     sourceLabel:"Official business website",
     status:"Not Verified", note:"Business-published details; claims and service availability have not been independently verified."
@@ -87,7 +87,7 @@ window.DHAKA_HOMEFINDER_PROVIDERS = [
     area:"Dhaka 1207 / Mohammadpur area", mapArea:"Mohammadpur",
     address:"Dhaka 1207 (public listing does not provide a full street address)",
     phone:"+8801922566666", website:"https://saifaplumbingbd.com/",
-    image:"https://saifaplumbingbd.com/wp-content/uploads/2021/08/water-plumbing-Service.jpg", imageVerified:true, imageSource:"Official Saifa Plumbing website — https://saifaplumbingbd.com/",
+    image:"https://saifaplumbingbd.com/wp-content/uploads/2021/08/water-plumbing-Service.jpg", imageVerified:true, imageAlt:"Plumber tightening a water pipe with a wrench", imageSource:"Official Saifa Plumbing website — https://saifaplumbingbd.com/",
     sourceUrl:"https://www.google.com/maps/search/?api=1&query=Saifa%20Plumbing%20Dhaka%201207",
     sourceLabel:"Public map listing",
     rating:4.9,reviewCount:145,ratingSource:"Google Maps listing snapshot",status:"Not Verified", note:"Area-level listing only; exact business address and current contact details need confirmation."
@@ -154,6 +154,8 @@ window.DHAKA_HOMEFINDER_PROVIDERS = [
     area:"Mohammadpur / Dhaka Uddyan", mapArea:"Mohammadpur",
     address:"House 03, Road 03, Block C, Dhaka Uddyan, Mohammadpur, Dhaka 1207",
     phone:"+8801910913030", website:"https://www.promoversbd.com/",
+    image:"https://www.promoversbd.com/img/team-wrapping-dining-table-wide.webp?v=20261106d", imageVerified:true,
+    imageAlt:"Pro Movers BD crew wrapping and protecting a dining table for a move", imageSource:"Official Pro Movers BD homepage — https://www.promoversbd.com/",
     sourceUrl:"https://www.promoversbd.com/", sourceLabel:"Official business website",
     status:"Not Verified", note:"Business-published details; service terms and availability should be confirmed directly."
   },
@@ -204,6 +206,8 @@ window.DHAKA_HOMEFINDER_PROVIDERS = [
     area:"Mirpur Section 11", mapArea:"Mirpur",
     address:"Section 11, Block B, Avenue 3, Lane 1, Shop 1, Mirpur, Dhaka",
     phone:"+8801711959205", website:"https://ashraffurniture.com/",
+    image:"https://ashraffurniture.com/wp-content/uploads/2026/04/sofa-repairing-scaled-e1777113732188.webp", imageVerified:true,
+    imageAlt:"Furniture technician repairing a sofa at Ashraf Furniture", imageSource:"Official Ashraf Furniture homepage — https://ashraffurniture.com/",
     sourceUrl:"https://ashraffurniture.com/contact-us/", sourceLabel:"Official business contact page",
     status:"Not Verified", note:"Business-published details; independently confirm current opening status and service availability."
   },
