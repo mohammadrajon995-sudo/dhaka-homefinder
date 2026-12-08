@@ -89,3 +89,5 @@ body.modal-open{overflow:hidden}
 .floating-request:hover{background:#d1ffa0;transform:translateY(-2px)}
 .registration-note{font-size:10px;line-height:1.8;color:#456345;margin-top:14px;max-width:500px}
 @media(max-width:600px){.search-suggestions{width:100%;margin-top:-4px}.directory-help{display:grid;gap:5px}.directory-help b{white-space:normal}.modal-root{padding:8px}.modal-panel{padding:22px 18px;max-height:94vh}.profile-facts{grid-template-columns:1fr;gap:12px}.floating-request{right:12px;bottom:12px;padding:12px 14px;font-size:9px}.request-panel form{gap:10px}}
+
+.service-topic{border:1px solid #dce8d7;background:#f6faf3;color:#345d3c;border-radius:4px;padding:8px 10px;font-size:9px;cursor:pointer}.service-topic:hover{background:#e5f2dc;border-color:#a9ca98}
