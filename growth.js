@@ -42,7 +42,13 @@
       }
     });
     const promoted = cards.filter(card => sponsored.has(card.dataset.providerCard) || featured.has(card.dataset.providerCard));
-    promoted.reverse().forEach(card => grid.prepend(card));
+    const currentTop = cards.slice(0, promoted.length).map(card => card.dataset.providerCard).join("|");
+    const desiredTop = promoted.map(card => card.dataset.providerCard).join("|");
+    if (promoted.length && currentTop !== desiredTop) {
+      const fragment = document.createDocumentFragment();
+      promoted.forEach(card => fragment.append(card));
+      grid.prepend(fragment);
+    }
   }
   function addPromotionSection() {
     const join = $("#join");
