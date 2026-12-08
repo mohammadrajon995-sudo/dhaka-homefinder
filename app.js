@@ -110,7 +110,7 @@
     if (searchLabel) searchLabel.textContent = language === "bn" ? "সার্ভিস খুঁজুন" : "Explore services";
   });
 
-  document.getElementById("mobileMenu").addEventListener("click", () => {
+  document.getElementById("registerInterest").addEventListener("click", () => {\n    showToast("Provider registration is coming soon. Contact details will be added after setup.");\n  });\n\n  document.getElementById("mobileMenu").addEventListener("click", () => {
     const nav = document.querySelector(".desktop-nav");
     nav.classList.toggle("open");
   });
