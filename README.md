@@ -9,7 +9,7 @@ A bilingual, mobile-first home-services discovery directory for Dhaka, Banglades
 - Responsive homepage and nine service categories
 - Functional service keyword search (English, Bangla and common Banglish aliases)
 - Area and category filters
-- 13 public business listing leads across AC/appliance repair, electrical, plumbing, cleaning/pest control, furniture repair and security technology
+- 23 public business listing leads across AC/appliance repair, electrical, plumbing, cleaning/pest control, furniture repair and security technology
 - Provider cards with published phone, address, business website and source links where available
 - Leaflet + OpenStreetMap map focused on Dhaka and supported neighbourhoods
 - Map clusters grouped by approximate neighbourhood, synchronized with current search filters
