@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mohammadrajon995-sudo.github.io/dhaka-homefinder/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://mohammadrajon995-sudo.github.io/dhaka-homefinder/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://mohammadrajon995-sudo.github.io/dhaka-homefinder/services/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mohammadrajon995-sudo.github.io/dhaka-homefinder/services/ac-repair-dhaka/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mohammadrajon995-sudo.github.io/dhaka-homefinder/services/electrician-dhaka/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mohammadrajon995-sudo.github.io/dhaka-homefinder/services/plumber-dhaka/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mohammadrajon995-sudo.github.io/dhaka-homefinder/services/home-cleaning-dhaka/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mohammadrajon995-sudo.github.io/dhaka-homefinder/services/pest-control-dhaka/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mohammadrajon995-sudo.github.io/dhaka-homefinder/services/home-shifting-dhaka/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mohammadrajon995-sudo.github.io/dhaka-homefinder/services/cctv-installation-dhaka/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mohammadrajon995-sudo.github.io/dhaka-homefinder/services/interior-design-dhaka/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

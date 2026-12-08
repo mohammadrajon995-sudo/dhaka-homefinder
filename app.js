@@ -192,6 +192,10 @@
     const areaNames={"Mirpur":"মিরপুর","Uttara":"উত্তরা","Mohammadpur":"মোহাম্মদপুর","Dhanmondi":"ধানমন্ডি","Bashundhara":"বসুন্ধরা","Gulshan":"গুলশান","Banani":"বনানী","Badda":"বাড্ডা","Rampura":"রামপুরা","Motijheel":"মতিঝিল","Jatrabari":"যাত্রাবাড়ী","Old Dhaka":"পুরান ঢাকা","Tejgaon":"তেজগাঁও","Agargaon":"আগারগাঁও","Shewrapara":"শেওড়াপাড়া"};
     const area=$("areaSelect");if(area)Array.from(area.options).forEach(o=>{const original=o.value||o.textContent;if(areaNames[original]){o.value=original;o.textContent=areaNames[original];}});
   }
+  // Support search-friendly links from crawlable service landing pages.
+  const landingParams = new URLSearchParams(window.location.search);
+  if (landingParams.has("q") && $("serviceSearch")) $("serviceSearch").value = landingParams.get("q") || "";
+  if (landingParams.has("area") && $("areaSelect")) $("areaSelect").value = landingParams.get("area") || "";
   buildAppWorkspace();applyBengaliInterface();
   installExtraUI();if(window.L)initMap();else{const s=document.querySelector('script[src*="leaflet.js"]');if(s)s.addEventListener("load",initMap,{once:true});}
   initEvents();filterProviders();
