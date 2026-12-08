@@ -77,7 +77,7 @@
       }).addTo(map);
       markerLayer = L.layerGroup().addTo(map);
       map.on("moveend", () => {
-        if (mapBoundsMode) renderMapMarkers(currentResults);
+        if (mapBoundsMode) filterProviders();
       });
       window.addEventListener("load", () => setTimeout(() => map.invalidateSize(), 250));
     } catch (error) {
@@ -118,7 +118,8 @@
         provider.name, provider.category, provider.area, provider.address,
         ...(provider.services || []), ...(provider.aliases || [])
       ].join(" ").toLowerCase();
-      const queryMatch = !query || searchable.includes(query);
+      const queryTokens = query.split(/\\s+/).filter((token) => token && !["near", "nearby", "in", "at", "around", "service", "services"].includes(token));
+      const queryMatch = !queryTokens.length || queryTokens.every((token) => searchable.includes(token));
       const areaMatch = providerMatchesArea(provider, area);
       const categoryMatch = !category || provider.category === category;
       return queryMatch && areaMatch && categoryMatch;
