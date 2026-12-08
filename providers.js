@@ -31,7 +31,7 @@ window.DHAKA_HOMEFINDER_PROVIDERS = [
     area:"Mohammadpur", mapArea:"Mohammadpur",
     address:"1/13, Iqbal Road, Mohammadpur, Dhaka 1205",
     phone:"+8801824283141", website:"https://acservice.bd/",
-    image:"https://acservice.bd/wp-content/uploads/hero-ac-technician-dhaka.webp", imageVerified:true, imageSource:"Official business website — https://acservice.bd/",
+    image:"https://acservice.bd/wp-content/uploads/hero-ac-technician-dhaka.webp", imageVerified:true, imageAlt:"Air conditioning technician servicing an AC unit", imageSource:"Official business website — https://acservice.bd/",
     sourceUrl:"https://acservice.bd/",
     sourceLabel:"Official business website",
     status:"Not Verified", note:"Business-published details; claims and service availability have not been independently verified."
@@ -87,7 +87,7 @@ window.DHAKA_HOMEFINDER_PROVIDERS = [
     area:"Dhaka 1207 / Mohammadpur area", mapArea:"Mohammadpur",
     address:"Dhaka 1207 (public listing does not provide a full street address)",
     phone:"+8801922566666", website:"https://saifaplumbingbd.com/",
-    image:"https://saifaplumbingbd.com/wp-content/uploads/2021/08/water-plumbing-Service.jpg", imageVerified:true, imageSource:"Official Saifa Plumbing website — https://saifaplumbingbd.com/",
+    image:"https://saifaplumbingbd.com/wp-content/uploads/2021/08/water-plumbing-Service.jpg", imageVerified:true, imageAlt:"Plumber tightening a water pipe with a wrench", imageSource:"Official Saifa Plumbing website — https://saifaplumbingbd.com/",
     sourceUrl:"https://www.google.com/maps/search/?api=1&query=Saifa%20Plumbing%20Dhaka%201207",
     sourceLabel:"Public map listing",
     rating:4.9,reviewCount:145,ratingSource:"Google Maps listing snapshot",status:"Not Verified", note:"Area-level listing only; exact business address and current contact details need confirmation."
