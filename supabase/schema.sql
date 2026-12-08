@@ -236,7 +236,15 @@ create policy "Admins manage profiles" on public.profiles
 for all to authenticated using (public.is_homefinder_admin()) with check (public.is_homefinder_admin());
 
 drop policy if exists "Public reads published providers" on public.providers;
+create policy "Public reads published providers" on public.providers
+for select to anon using (is_published = true and verification_status <> 'rejected');
 drop policy if exists "Public reads services of published providers" on public.provider_services;
+create policy "Public reads services of published providers" on public.provider_services
+for select to anon using (
+  exists (select 1 from public.providers p
+          where p.id = provider_id and p.is_published = true
+            and p.verification_status <> 'rejected')
+);
 drop policy if exists "Provider reads own profile" on public.providers;
 create policy "Provider reads own profile" on public.providers
 for select to authenticated using (owner_id = auth.uid());
@@ -312,6 +320,13 @@ for insert to authenticated with check (public.is_homefinder_admin());
 grant usage on schema public to anon, authenticated;
 grant select on public.service_categories to anon, authenticated;
 revoke all on public.providers, public.provider_services from anon;
+grant select (id, business_name, slug, description, public_phone, whatsapp_phone,
+              public_email, website_url, address_public, area, service_areas,
+              latitude, longitude, verification_status, verified_at, source_url,
+              created_at, updated_at) on public.providers to anon;
+grant select (id, provider_id, category_id, service_name, description,
+              price_min_bdt, price_max_bdt, price_note, created_at)
+on public.provider_services to anon;
 grant select on public.public_providers, public.public_provider_services to anon, authenticated;
 grant select on public.providers, public.provider_services to authenticated;
 grant select on public.provider_reviews to anon, authenticated;
