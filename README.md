@@ -4,33 +4,37 @@
 
 A bilingual, mobile-first home-services discovery directory for Dhaka, Bangladesh. Built as a zero-cost static MVP for GitHub Pages.
 
-## Current MVP
+## Current experience
 
-- Responsive homepage and nine service categories
-- Functional service keyword search (English, Bangla and common Banglish aliases)
-- Area and category filters
-- 23 public business listing leads across AC/appliance repair, electrical, plumbing, cleaning/pest control, furniture repair and security technology
-- Provider cards with published phone, address, business website and source links where available
-- Leaflet + OpenStreetMap map focused on Dhaka and supported neighbourhoods
-- Map clusters grouped by approximate neighbourhood, synchronized with current search filters
-- Search-this-area action and map/list navigation
-- English/Bangla interface toggle
-- GitHub Pages deployment workflow
+- Responsive homepage with nine service categories and English/Bangla interface toggle
+- Live search suggestions, popular searches, category suggestions and matching public listings
+- Service guides for AC/appliances, electrical, plumbing, cleaning/pest, furniture, moving, painting/renovation, security/technology and general home services
+- Search using English, Bangla and common Banglish terms from the provider dataset
+- Dhaka area selector with expanded neighbourhood coverage and quick area filters
+- Category, area, saved-provider and sort filters
+- Provider detail modal with published services, address, phone, source links, status and a practical pre-hiring checklist
+- Save/favourite provider list (stored locally in the visitor's browser)
+- Leaflet + OpenStreetMap with approximate neighbourhood listing clusters and clickable provider names
+- Service request builder that prepares a message for the selected provider and lets the visitor copy it or open WhatsApp
+- Provider listing request guide that prepares a message for RAJON NEURAL
+- Responsive layout, empty-search suggestions and a floating service-request shortcut
 
 ## Provider data and trust policy
 
-Provider details are transcribed from public business websites, public directory entries, and public map listings. They are leads for discovery, **not independently verified recommendations**. Every provider is displayed as **Not Verified**. The site does not publish ratings or reviews as its own claims.
+The current dataset contains 23 public listing leads collected from public business websites, public directory entries and public map listings. These are leads for discovery, **not independently verified recommendations**. Every provider is displayed as **Not Verified**. The site does not publish ratings, reviews, prices or availability as its own claims.
 
-Map markers represent approximate neighbourhood centres, not exact business coordinates or a technician's live location. Where a public listing provides only an area rather than a complete street address, that limitation is shown in the card.
+Map markers represent approximate neighbourhood centres, not exact business coordinates or a technician's live location. Where a public listing provides only an area rather than a complete street address, that limitation remains visible in the listing. A service category guide describes common job types; it does not claim that every listed provider offers every item in that guide.
 
-Before upgrading any listing to Contact Confirmed or Business Verified, an administrator must independently contact the business and review the relevant evidence. Re-check phone numbers, addresses, active status, service coverage and consent before relying on them. Remove or correct inaccurate listings promptly.
+Before upgrading any listing to Contact Confirmed or Business Verified, an administrator must independently contact the business and review relevant evidence. Re-check phone numbers, addresses, active status, service coverage and consent before relying on them. Remove or correct inaccurate listings promptly.
 
-## Important limitations
+## Important limitations — read before launch
 
-- This is still a static frontend. Search filters the bundled public listing data in the browser; it does not query a live database.
-- Provider registration and customer service-request submission are not connected to a backend yet.
-- No customer personal data is collected or transmitted by the current forms.
-- No real-time availability, service prices, appointment slots, warranties or service-quality guarantees are claimed.
+- This is a static frontend. Search filters the bundled provider dataset in the visitor's browser; it does not query a live database.
+- Provider favourites are stored only in the visitor's browser using local storage.
+- Service request and provider registration tools **prepare text only**. They do not submit data to Dhaka HomeFinder, create bookings, notify an admin or save customer details.
+- The service request message can be copied or, when a provider phone is available, opened in WhatsApp for the visitor to review and send themselves.
+- No real-time availability, service prices, appointment slots, payment, service-quality guarantees or customer support response times are claimed.
+- No user location is accessed. Area filters and map clusters are based on manually configured approximate neighbourhood centres.
 - The map uses OpenStreetMap tiles and requires an internet connection. Follow the [OpenStreetMap tile usage policy](https://operations.osmfoundation.org/policies/tiles/).
 
 ## Technology
@@ -57,13 +61,13 @@ The workflow at `.github/workflows/deploy.yml` deploys the static site to GitHub
 
 Live site: https://mohammadrajon995-sudo.github.io/dhaka-homefinder/
 
-## Next development steps
+## Next production milestones
 
-1. Manually call and validate each public provider lead.
-2. Obtain provider permission before publishing additional business contact details or logos where required.
-3. Build a secure backend and admin review workflow (Supabase or another suitable service).
-4. Connect provider registration, service requests, duplicate prevention and moderation.
-5. Add full provider profiles, SEO pages, analytics and automated data refresh.
+1. Independently call and validate public provider leads; obtain permission where needed.
+2. Connect a secure backend such as Supabase with row-level security.
+3. Build real provider registration, admin approval, service requests and moderation.
+4. Add verified provider profiles, service areas, transparent price ranges and moderated reviews only when evidence exists.
+5. Add analytics, SEO pages, abuse reporting, privacy policy and support workflow.
 
 ## Project
 
