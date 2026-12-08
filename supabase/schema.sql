@@ -323,7 +323,7 @@ revoke all on public.providers, public.provider_services from anon;
 grant select (id, business_name, slug, description, public_phone, whatsapp_phone,
               public_email, website_url, address_public, area, service_areas,
               latitude, longitude, verification_status, verified_at, source_url,
-              created_at, updated_at) on public.providers to anon;
+              is_published, created_at, updated_at) on public.providers to anon;
 grant select (id, provider_id, category_id, service_name, description,
               price_min_bdt, price_max_bdt, price_note, created_at)
 on public.provider_services to anon;
