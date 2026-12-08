@@ -227,3 +227,18 @@ h1{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(25
   .app-content .provider-action{font-size:7px;padding:6px 5px}
   .app-content .map-frame{height:205px}
 }
+
+
+/* Accessibility and keyboard focus polish */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:3px solid #78a957;
+  outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
