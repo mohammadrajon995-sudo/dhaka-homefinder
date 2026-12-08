@@ -144,5 +144,105 @@ window.DHAKA_HOMEFINDER_PROVIDERS = [
     sourceUrl:"https://www.google.com/maps/search/?api=1&query=Khan%20Traders%20Railway%20Market%20Dhaka",
     sourceLabel:"Public map listing",
     status:"Not Verified", note:"Public map listing lead; exact shop location and phone should be confirmed."
+  },
+  {
+    id:"dh-014", name:"Pro Movers BD", category:"Moving & Installation",
+    services:["Home shifting","Office relocation","Furniture moving","Packing","Furniture repair","AC shifting","Home cleaning"],
+    aliases:["house shifting","home shifting","office shifting","movers","packers","furniture moving","বাসা বদল","অফিস শিফটিং","প্যাকিং"],
+    area:"Mohammadpur / Dhaka Uddyan", mapArea:"Mohammadpur",
+    address:"House 03, Road 03, Block C, Dhaka Uddyan, Mohammadpur, Dhaka 1207",
+    phone:"+8801910913030", website:"https://www.promoversbd.com/",
+    sourceUrl:"https://www.promoversbd.com/", sourceLabel:"Official business website",
+    status:"Not Verified", note:"Business-published details; service terms and availability should be confirmed directly."
+  },
+  {
+    id:"dh-015", name:"Shomadhan", category:"General Home Services",
+    services:["Home cleaning","AC repair","Plumbing","Electrical","Carpentry","Painting","Handyman","Pest control","Home shifting"],
+    aliases:["handyman","home maintenance","cleaning","ac repair","plumber","electrician","carpenter","painter","বাসার কাজ","হোম সার্ভিস"],
+    area:"Uttara Sector 14", mapArea:"Uttara",
+    address:"South Castle, Level 2, House 50, Road 16, Sector 14, Uttara, Dhaka 1230",
+    phone:"+8801928888450", website:"https://shomadhan.com/",
+    sourceUrl:"https://www.mawbiz.com.bd/shomadhan_2", sourceLabel:"Public business directory",
+    status:"Not Verified", note:"Public business directory lead; verify current operations, service categories and contact before booking."
+  },
+  {
+    id:"dh-016", name:"HomeFix BD", category:"General Home Services",
+    services:["Electrical","Plumbing","AC repair","Home shifting","Painting","CCTV installation","Carpentry","Cleaning","Handyman"],
+    aliases:["handyman","home maintenance","electrician","plumber","ac","shifting","painting","cctv","carpenter","cleaning","হোম সার্ভিস","বাসা মেরামত"],
+    area:"Dhakshinkhan", mapArea:"Uttara",
+    address:"Dhakshinkhan, Dhaka (public listing; street address not published)",
+    phone:"+8801811179595", website:"https://homefix.bd/",
+    sourceUrl:"https://www.findglocal.com/BD/Dhaka/266608260114755/HomeFix", sourceLabel:"Public business listing",
+    status:"Not Verified", note:"Public social/business listing; exact office address and active service coverage need confirmation."
+  },
+  {
+    id:"dh-017", name:"BasaChange", category:"Moving & Installation",
+    services:["Residential shifting","Commercial relocation","Packing","Transportation","AC & fridge installation","Cleaning"],
+    aliases:["house shifting","home shifting","office shifting","movers","packers","বাসা বদল","অফিস বদল","ট্রাক"],
+    area:"Outer Circular Road", mapArea:"Motijheel",
+    address:"238/1 Outer Circular Road, Dhaka 1217",
+    phone:"+8801766628133", website:"https://basachange.com.bd/",
+    sourceUrl:"https://basachange.com.bd/", sourceLabel:"Official business website",
+    status:"Not Verified", note:"Business-published contact details; confirm pricing, availability and damage policy before booking."
+  },
+  {
+    id:"dh-018", name:"HOUSE PAINTERS BD", category:"Painting & Renovation",
+    services:["House painting","Interior painting","Residential painting"],
+    aliases:["painter","painting","house paint","interior paint","রং মিস্ত্রি","বাসা রং","পেইন্টার"],
+    area:"Dhaka 1212", mapArea:"Gulshan",
+    address:"Dhaka 1212 (public listing does not provide a full street address)",
+    phone:"+8801886234789", website:"",
+    sourceUrl:"https://www.google.com/maps/search/?api=1&query=HOUSE%20PAINTERS%20BD%20Dhaka", sourceLabel:"Public map listing",
+    status:"Not Verified", note:"Area-level public listing; confirm exact address, identity and availability."
+  },
+  {
+    id:"dh-019", name:"Ashraf Furniture", category:"Carpentry & Furniture",
+    services:["Sofa and chair repair","Furniture repair","Upholstery repair","Furniture modification","Custom furniture"],
+    aliases:["furniture repair","carpenter","sofa repair","chair repair","upholstery","কাঠমিস্ত্রি","সোফা মেরামত","ফার্নিচার"],
+    area:"Mirpur Section 11", mapArea:"Mirpur",
+    address:"Section 11, Block B, Avenue 3, Lane 1, Shop 1, Mirpur, Dhaka",
+    phone:"+8801711959205", website:"https://ashraffurniture.com/",
+    sourceUrl:"https://ashraffurniture.com/contact-us/", sourceLabel:"Official business contact page",
+    status:"Not Verified", note:"Business-published details; independently confirm current opening status and service availability."
+  },
+  {
+    id:"dh-020", name:"PACK N MOVE", category:"Moving & Installation",
+    services:["Home shifting","Office shifting","Packing","Moving and transport"],
+    aliases:["house shifting","home shifting","office shifting","movers","packers","বাসা বদল","অফিস শিফটিং"],
+    area:"North Badda", mapArea:"Badda",
+    address:"H-20, 11 Khanka Sharif Road, Dhaka 1212",
+    phone:"+8801712204433", website:"",
+    sourceUrl:"https://www.google.com/maps/search/?api=1&query=PACK%20N%20MOVE%20Khanka%20Sharif%20Road%20Dhaka", sourceLabel:"Public map listing",
+    status:"Not Verified", note:"Public map listing lead; confirm contact and service terms before booking."
+  },
+  {
+    id:"dh-021", name:"GPM TEAM — House & Office Relocation", category:"Moving & Installation",
+    services:["House shifting","Office relocation","Packing","Moving"],
+    aliases:["house shifting","home shifting","office shifting","movers","packers","বাসা বদল","অফিস শিফটিং"],
+    area:"Purana Paltan", mapArea:"Motijheel",
+    address:"55/A HM Siddique Mansion, Purana Paltan, Dhaka 1000",
+    phone:"+8801766222833", website:"https://www.globalpacknmove.com/",
+    sourceUrl:"https://www.bangladeshyp.com/company/60981/TOP_MOVER_Company_Ltd", sourceLabel:"Public business directory",
+    status:"Not Verified", note:"Directory listing; the listing uses a different company label. Confirm the legal/business identity before publication."
+  },
+  {
+    id:"dh-022", name:"SOMADHAN.XYZ", category:"AC & Home Appliance Repair",
+    services:["AC repair","Refrigerator repair","Washing machine repair","Oven repair"],
+    aliases:["ac repair","fridge repair","washing machine","oven repair","এসি","ফ্রিজ","ওয়াশিং মেশিন","ওভেন"],
+    area:"Mirpur Section 13", mapArea:"Mirpur",
+    address:"House 24, Road 08, Block B, Section 13, Mirpur, Dhaka 1216",
+    phone:"+8801400202920", website:"http://www.somadhanbd.xyz/",
+    sourceUrl:"https://www.bizlaza.com/BD/Dhaka/559708681220054/SOMADHAN.XYZ", sourceLabel:"Public business directory",
+    status:"Not Verified", note:"Public directory lead; verify the website, phone and current operating status before booking."
+  },
+  {
+    id:"dh-023", name:"SKD Construction Service", category:"Painting & Renovation",
+    services:["Home renovation","Repair work","Construction services"],
+    aliases:["renovation","home repair","construction","painting","মেরামত","রেনোভেশন","কনস্ট্রাকশন"],
+    area:"Tejkunipara / Tejgaon", mapArea:"Tejgaon",
+    address:"219/D, Tejkunipara, Tejgaon, Dhaka 1215",
+    phone:"+8801710023569", website:"",
+    sourceUrl:"https://www.google.com/maps/search/?api=1&query=SKD%20Construction%20Service%20Tejkunipara%20Dhaka", sourceLabel:"Public map listing",
+    status:"Not Verified", note:"Public map listing lead; confirm scope, contractor identity and contact before hiring."
   }
 ];
