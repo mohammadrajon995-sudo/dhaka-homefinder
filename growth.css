@@ -1,0 +1,32 @@
+
+/* Directory growth and monetization layer */
+.dhf-sponsored-tag{display:inline-flex;align-items:center;max-width:100%;white-space:normal;border-radius:20px;padding:4px 7px;background:#fff1d8;color:#805817;font-size:8px;font-weight:800;line-height:1.3}
+.dhf-promoted-card{border-color:#d6b76c;box-shadow:0 5px 18px #8b6b2b12}
+.dhf-promotion-plans{padding:58px 7%;background:#f3f7ef;border-top:1px solid #e3eadf;border-bottom:1px solid #e3eadf}
+.dhf-plan-heading{max-width:720px;margin:0 auto 24px;text-align:center}
+.dhf-plan-heading>span,.dhf-plan-grid article>small{font-size:9px;letter-spacing:.13em;font-weight:800;color:#71866f}
+.dhf-plan-heading h2{font:700 clamp(24px,4vw,38px)/1.3 "Noto Sans Bengali","Hind Siliguri",sans-serif;color:#173b2d;margin:12px 0}
+.dhf-plan-heading p,.dhf-plan-note{font-size:12px;line-height:1.8;color:#6b7c70}
+.dhf-plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1000px;margin:0 auto 18px}
+.dhf-plan-grid article{padding:22px;border:1px solid #dfe8dc;border-radius:10px;background:#fff}
+.dhf-plan-grid article h3{font-size:18px;color:#173b2d;margin:10px 0}
+.dhf-plan-grid article strong{font-size:25px;color:#28533a}
+.dhf-plan-grid article strong i{font-size:11px;font-style:normal;color:#7c8b80}
+.dhf-plan-grid article p{font-size:11px;line-height:1.8;color:#6c7c71}
+.dhf-plan-grid .dhf-plan-premium{border-color:#b6ce9c;box-shadow:0 10px 30px #193a2410}
+.dhf-plan-note{max-width:1000px;margin:0 auto 18px}
+.dhf-promotion-plans>.button{display:table;margin:0 auto}
+.dhf-insights-open{display:block;margin:18px auto 0;padding:10px 14px;border:1px solid #dbe5da;border-radius:7px;background:#fff;color:#36533d;font-size:10px;cursor:pointer}
+.dhf-insights-panel{max-width:650px}
+.dhf-insights-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0}
+.dhf-insights-grid div{padding:13px 8px;background:#f1f6ed;border-radius:8px;text-align:center}
+.dhf-insights-grid b{display:block;font-size:22px;color:#214b34}
+.dhf-insights-grid small{display:block;font-size:9px;color:#68796d}
+.dhf-insights-table{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:11px}
+.dhf-insights-table th,.dhf-insights-table td{padding:9px;border-bottom:1px solid #e7ede5;text-align:left}
+.dhf-insights-table th:last-child,.dhf-insights-table td:last-child{text-align:right}
+.dhf-more-areas{margin:12px 0}
+.dhf-more-areas summary{cursor:pointer;color:#31583c;font-size:10px;font-weight:700;padding:9px 0}
+.dhf-more-area-chips{display:flex;flex-wrap:wrap;gap:6px}
+.dhf-more-area-chips button{border:1px solid #dce7d9;background:#fff;border-radius:20px;padding:7px 10px;color:#385a40;font-size:9px;cursor:pointer}
+@media(max-width:760px){.dhf-promotion-plans{padding:38px 6%}.dhf-plan-grid{grid-template-columns:1fr;gap:9px}.dhf-plan-grid article{padding:17px}.dhf-insights-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dhf-sponsored-tag{font-size:7px}.dhf-insights-panel{max-height:88dvh;overflow:auto}}
