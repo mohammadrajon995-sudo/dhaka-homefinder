@@ -57,7 +57,7 @@ window.DHAKA_HOMEFINDER_PROVIDERS = [
     phone:"+8801711663506", website:"",
     image:"assets/illustrations/dh-005.svg", imageType:"illustration", imageAlt:"Illustrative home cleaning artwork for Clean and service; not a photograph of the provider", imageSource:"Custom Dhaka HomeFinder illustration — not a provider photo", sourceUrl:"https://www.google.com/maps/search/?api=1&query=Clean%20and%20service%20Gulshan%20Badda%20Link%20Road%20Dhaka",
     sourceLabel:"Public map listing",
-    rating:4.9,reviewCount:311,ratingSource:"Google Maps listing snapshot",status:"Not Verified", note:"Public map listing lead; contact and current operating status not independently confirmed."
+    rating:4.9,reviewCount:311,ratingSource:"Google Maps listing snapshot",status:"Not Verified", note:"An unclaimed public business listing independently repeats the phone number; its address formatting differs slightly. Current operation and service scope remain unverified."
   },
   {
     id:"dh-006", name:"Active Pest Control Services Provider", category:"Cleaning & Pest Control",
@@ -68,7 +68,7 @@ window.DHAKA_HOMEFINDER_PROVIDERS = [
     phone:"+8801844223078", website:"",
     image:"assets/illustrations/dh-006.svg", imageType:"illustration", imageAlt:"Illustrative pest control artwork for Active Pest Control Services Provider; not a photograph of the provider", imageSource:"Custom Dhaka HomeFinder illustration — not a provider photo", sourceUrl:"https://www.google.com/maps/search/?api=1&query=Active%20Pest%20Control%20Services%20Sangsad%20Avenue%20Dhaka",
     sourceLabel:"Public map listing",
-    status:"Not Verified", note:"Public map listing lead; confirm company identity, contact and coverage before booking."
+    status:"Not Verified", note:"A similarly named Active Pest Control Service appears on Active Force’s website, but its published phone and address do not match this listing. Do not assume they are the same business; identity and contact need confirmation."
   },
   {
     id:"dh-007", name:"Emergency Electric and Plumbing Service BD", category:"Electrical Services",
@@ -200,7 +200,7 @@ window.DHAKA_HOMEFINDER_PROVIDERS = [
     address:"Dhaka 1212 (public listing does not provide a full street address)",
     phone:"+8801886234789", website:"",
     image:"assets/illustrations/dh-018.svg", imageType:"illustration", imageAlt:"Illustrative painting artwork for HOUSE PAINTERS BD; not a photograph of the provider", imageSource:"Custom Dhaka HomeFinder illustration — not a provider photo", sourceUrl:"https://www.google.com/maps/search/?api=1&query=HOUSE%20PAINTERS%20BD%20Dhaka", sourceLabel:"Public map listing",
-    status:"Not Verified", note:"Area-level public listing; confirm exact address, identity and availability."
+    status:"Not Verified", note:"A public Facebook page under HOUSE PAINTERS BD advertises painting services, but the listed phone number and Dhaka 1212 address were not corroborated. Confirm identity and contact before relying on this listing."
   },
   {
     id:"dh-019", name:"Ashraf Furniture", category:"Carpentry & Furniture",
@@ -232,7 +232,7 @@ window.DHAKA_HOMEFINDER_PROVIDERS = [
     address:"55/A HM Siddique Mansion, Purana Paltan, Dhaka 1000",
     phone:"+8801766222833", website:"",
     image:"assets/illustrations/dh-021.svg", imageType:"illustration", imageAlt:"Illustrative moving service artwork for GPM TEAM — House & Office Relocation; not a photograph of the provider", imageSource:"Custom Dhaka HomeFinder illustration — not a provider photo", sourceUrl:"https://www.bangladeshyp.com/company/60981/TOP_MOVER_Company_Ltd", sourceLabel:"Public business directory",
-    status:"Not Verified", note:"The listed domain currently serves unrelated adult-content spam rather than a moving-company website, so its link has been withheld for visitor safety. The public directory listing also uses a different company label; confirm the legal/business identity before publication."
+    status:"Not Verified", note:"BangladeshYP currently lists GPM TEAM — House office relocation services with this address and phone number, plus a second contact number. These are directory-published details, not independently phone-verified; confirm the business identity and current availability before booking."
   },
   {
     id:"dh-022", name:"SOMADHAN.XYZ", category:"AC & Home Appliance Repair",
@@ -250,9 +250,9 @@ window.DHAKA_HOMEFINDER_PROVIDERS = [
     aliases:["renovation","home repair","construction","painting","মেরামত","রেনোভেশন","কনস্ট্রাকশন"],
     area:"Tejkunipara / Tejgaon", mapArea:"Tejgaon",
     address:"219/D, Tejkunipara, Tejgaon, Dhaka 1215",
-    phone:"+8801710023569", website:"",
-    image:"https://img5.businesses10.com/272/805/122136521882728056.jpg", imageVerified:true, imageAlt:"Construction project photo posted by SKD Construction Service with the caption Excellent Work", imageSource:"SKD Construction Service business-post gallery — https://www.businesses10.com/BD/Dhaka/582446641607676/SKD-Construction-Service", sourceUrl:"https://www.google.com/maps/search/?api=1&query=SKD%20Construction%20Service%20Tejkunipara%20Dhaka", sourceLabel:"Public map listing",
-    status:"Not Verified", note:"Public map listing lead; confirm scope, contractor identity and contact before hiring."
+    phone:"+8801710023569", website:"https://skdservice.com/",
+    image:"https://img5.businesses10.com/272/805/122136521882728056.jpg", imageVerified:true, imageAlt:"Construction project photo posted by SKD Construction Service with the caption Excellent Work", imageSource:"SKD Construction Service business-post gallery — https://www.businesses10.com/BD/Dhaka/582446641607676/SKD-Construction-Service", sourceUrl:"https://skdservice.com/", sourceLabel:"Official business website",
+    status:"Not Verified", note:"The official website publishes the same Dhaka address and phone number and lists construction, interior design, renovation and electrical repair services. Details remain Not Verified until directly confirmed."
   }
   ,
   {id:"dh-024",name:"Dhaka Cleaners",category:"Cleaning & Pest Control",services:["Home cleaning","Office cleaning","Deep cleaning","Pest control","AC cleaning","Carpet and sofa cleaning","Mattress cleaning"],aliases:["cleaning","deep cleaning","office cleaning","pest control","ac cleaning","sofa cleaning","কার্পেট","ডিপ ক্লিনিং","অফিস ক্লিনিং","পেস্ট কন্ট্রোল"],area:"Adarsha Nagar / Dhaka 1212",mapArea:"Badda",address:"Dag 626, Adarsha Nagar Road, Dhaka 1212",phone:"+8801813758679",website:"https://dhakacleaners.com/",image:"https://dhakacleaners.com/uploads/services/20260729-0c14cbe936df.jpg", imageVerified:true, imageAlt:"Professional deep-cleaning service image published by Dhaka Cleaners", imageSource:"Official Dhaka Cleaners service page — https://dhakacleaners.com/", sourceUrl:"https://dhakacleaners.com/",sourceLabel:"Official business website",rating:4.9,reviewCount:59,ratingSource:"Google Maps business listing",status:"Not Verified",note:"Business website publishes its service list and contact. Public map rating is sourced data; Dhaka HomeFinder has not independently verified service quality or identity."},
