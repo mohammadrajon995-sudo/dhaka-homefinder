@@ -179,7 +179,7 @@ window.DHAKA_HOMEFINDER_PROVIDERS = [
     address:"Dhakshinkhan, Dhaka (public listing; street address not published)",
     phone:"+8801811179595", website:"https://homefix.bd/",
     image:"https://img4.findglocal.com/114/391/1643203351143913.jpg", imageVerified:true, imageAlt:"HomeFix BD post image accompanying its post-move home setup and maintenance service announcement", imageSource:"HomeFix BD public social/business page — https://www.findglocal.com/BD/Dhaka/266608260114755/HomeFix", sourceUrl:"https://www.findglocal.com/BD/Dhaka/266608260114755/HomeFix", sourceLabel:"Public business listing",
-    status:"Not Verified", note:"Public social/business listing; exact office address and active service coverage need confirmation."
+    status:"Not Verified", note:"Public listing contact numbers conflict across sources; confirm the correct phone, business identity and current service coverage directly before booking."
   },
   {
     id:"dh-017", name:"BasaChange", category:"Moving & Installation",
