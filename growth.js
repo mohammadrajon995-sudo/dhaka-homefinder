@@ -95,11 +95,6 @@
     const url = URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));
     const a = document.createElement("a"); a.href=url; a.download="dhaka-homefinder-local-insights.csv"; a.click(); URL.revokeObjectURL(url);
   }
-  function addStructuredData() {
-    if ($("#dhf-website-schema")) return;
-    const data = {"@context":"https://schema.org","@type":"WebSite","name":"Dhaka HomeFinder","url":"https://mohammadrajon995-sudo.github.io/dhaka-homefinder/","description":"ঢাকার স্থানীয় হোম সার্ভিস ও ব্যবসা খুঁজুন ক্যাটাগরি এবং এলাকা অনুযায়ী।","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"RAJON NEURAL"}};
-    const script=document.createElement("script");script.id="dhf-website-schema";script.type="application/ld+json";script.textContent=JSON.stringify(data);document.head.append(script);
-  }
   function trackInteractions() {
     document.addEventListener("click", event => {
       const profile = event.target.closest("[data-profile], [data-provider-card]");
@@ -131,7 +126,7 @@
   }
   function init() {
     stats.views = Number(stats.views)||0; stats.calls=Number(stats.calls)||0; stats.websiteClicks=Number(stats.websiteClicks)||0; stats.whatsappClicks=Number(stats.whatsappClicks)||0;
-    addStructuredData(); addPromotionSection(); addLocalInsightsEntry(); addMobileAreaDiscovery(); trackInteractions();
+    addPromotionSection(); addLocalInsightsEntry(); addMobileAreaDiscovery(); trackInteractions();
     const grid=$("#providerResults");
     if(grid){new MutationObserver(decorateCards).observe(grid,{childList:true});decorateCards();}
     const sort=$("#sortSelect");
